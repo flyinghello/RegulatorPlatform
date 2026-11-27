@@ -1,0 +1,20 @@
+.quest-catalog { margin: 20px 22px; padding: 16px; border: 1px solid var(--admin-border, var(--azure-border)); border-radius: 8px; background: var(--azure-white); color: var(--azure-secondary); }
+.quest-catalog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.quest-catalog h3 { margin: 0; font-size: 16px; }
+.quest-catalog p { color: var(--azure-muted); font-size: 13px; line-height: 1.6; }
+.quest-catalog label { display: grid; gap: 6px; font-size: 13px; }
+.quest-catalog__filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.quest-catalog input, .quest-catalog select, .quest-catalog button { min-height: 36px; padding: 7px 10px; border: 1px solid var(--azure-border); border-radius: 5px; background: var(--azure-white); color: inherit; font: inherit; font-size: 13px; }
+.quest-catalog button { cursor: pointer; white-space: nowrap; }
+.quest-catalog button:hover:not(:disabled) { background: var(--azure-card); }
+.quest-catalog :is(button, input, select):focus-visible { outline: 2px solid var(--azure-primary); outline-offset: 2px; }
+.quest-catalog button:disabled { opacity: .55; cursor: not-allowed; }
+.quest-catalog__table { max-height: 480px; margin: 12px 0 0; overflow: auto; }
+.quest-catalog .admin-table { min-width: 700px; }
+.quest-catalog .admin-table thead th { position: sticky; top: 0; z-index: 1; background: var(--azure-white); }
+.quest-catalog .admin-table tbody th { min-width: 220px; max-width: 450px; font-weight: 500; overflow-wrap: anywhere; }
+.quest-catalog .admin-sort-button { min-height: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: inherit; }
+.quest-catalog .admin-sort-button:hover:not(:disabled) { background: transparent; }
+.quest-catalog tbody tr:hover, .quest-catalog tr.is-selected { background: var(--azure-card); }
+.quest-catalog time { white-space: nowrap; }
+@media (max-width: 640px) { .quest-catalog { margin: 16px; padding: 12px; } .quest-catalog__filters { flex-direction: column; } .quest-catalog button, .quest-catalog input, .quest-catalog select { min-height: 42px; } }

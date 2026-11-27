@@ -1,0 +1,30 @@
+# Production deployment only. Values come from a server-local .env.production file that is
+# deliberately not part of this repository.
+services:
+  regulatory-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env.production
+    environment:
+      APP_ENV: production
+      PORT: "8080"
+      APP_DATABASE_PATH: /app/data/regulatory-platform.db
+      MUSEUM_UPLOAD_DIRECTORY: /app/data/uploads/museum
+      LIBRARY_BOOK_UPLOAD_DIRECTORY: /app/data/uploads/library-books
+    ports:
+      - "${APP_BIND_IP:?Set the server internal IP}:${APP_PORT:?Set an unused server port}:8080"
+    volumes:
+      - regulatory-platform-data:/app/data
+      - regulatory-platform-replays:/app/server/uploads/replays
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  regulatory-platform-data:
+  regulatory-platform-replays:

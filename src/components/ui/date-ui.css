@@ -1,0 +1,49 @@
+.ui-date-picker { width: 100%; min-width: 0; }
+.ui-date-picker:not(.ui-date-picker-range) .semi-input-wrapper,
+.ui-date-picker-range .semi-datepicker-range-input { min-height: 42px; border: 1px solid var(--azure-border); border-radius: var(--azure-radius-control); background: var(--azure-white); }
+.ui-date-picker-range .semi-datepicker-range-input .semi-input-wrapper { min-height: 0; border: 0; background: transparent; box-shadow: none; }
+.ui-date-picker:not(.ui-date-picker-range) .semi-input-wrapper:hover,
+.ui-date-picker-range .semi-datepicker-range-input:hover { border-color: rgb(46 103 255 / .65); }
+.ui-date-picker:not(.ui-date-picker-range) .semi-input-wrapper:focus-within,
+.ui-date-picker-range .semi-datepicker-range-input:focus-within { border-color: var(--azure-primary); box-shadow: 0 0 0 3px rgb(46 103 255 / .12); }
+.ui-date-picker-range .semi-datepicker-range-input-wrapper:hover,
+.ui-date-picker-range .semi-datepicker-range-input-wrapper-focus,
+.ui-date-picker-range .semi-datepicker-range-input-wrapper-active { border-color: transparent; background: transparent; }
+.ui-date-picker .semi-input:focus-visible { outline: none; }
+.ui-date-picker,
+.ui-date-picker-popup {
+  --semi-color-primary: var(--azure-primary);
+  --semi-color-primary-hover: var(--azure-primary);
+  --semi-color-primary-active: var(--azure-primary);
+  --semi-color-primary-light-default: var(--azure-tint);
+  --semi-color-primary-light-hover: var(--azure-tint-strong);
+  --semi-color-primary-light-active: var(--azure-tint-strong);
+  --semi-color-warning: var(--azure-warning);
+  --semi-color-danger: var(--azure-danger);
+  --semi-color-success: var(--azure-primary);
+  --semi-color-text-0: var(--azure-secondary);
+  --semi-color-text-1: var(--azure-muted);
+  --semi-color-border: var(--azure-border);
+  --semi-color-bg-0: var(--azure-white);
+  --semi-color-fill-0: var(--azure-card);
+  --semi-color-focus-border: var(--azure-primary);
+}
+.ui-date-picker-popup .semi-datepicker-day { font-size: 16px; }
+.ui-date-picker-popup .semi-datepicker-weekday { font-size: 14px; }
+.ui-date-picker .semi-input { min-width: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ui-date-picker-range .semi-datepicker-range-input { width: 100%; }
+.ui-date-picker-range .semi-datepicker-range-input-wrapper { min-width: 0; }
+.ui-date-range-mobile { display: grid; gap: 14px; }
+.ui-date-range-mobile > div { min-width: 0; }
+.ui-date-range-mobile > div > span { display: block; margin: 0 0 7px; color: var(--azure-primary); font-size: 12px; font-weight: 600; }
+.admin-date-range-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.admin-date-range-field legend { margin-bottom: 7px; padding: 0; color: var(--azure-primary); font-size: 12px; font-weight: 700; }
+.ui-date { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 8px; border: 1px solid var(--azure-border); border-radius: 6px; color: var(--azure-secondary); background: var(--azure-card); font-size: 12px; font-style: normal; font-variant-numeric: tabular-nums; line-height: 1.5; white-space: nowrap; }
+.ui-date-range { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ui-date-range__separator { color: var(--azure-primary); font-size: 12px; }
+.session-time { border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-secondary); background: var(--azure-card); }
+.schedule-list time.ui-date { padding: 3px 8px; border-radius: 6px; color: var(--azure-secondary); background: var(--azure-card); }
+@media (max-width: 620px) {
+  .ui-date { white-space: normal; }
+  .ui-date-range { display: flex; flex-direction: column; align-items: flex-start; }
+}

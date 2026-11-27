@@ -1,0 +1,596 @@
+.public-home {
+  --landing-ink: var(--azure-secondary);
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--landing-ink);
+  background: var(--azure-card);
+  font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.public-home__scroll {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-color: rgb(46 103 255 / .1) transparent;
+  scrollbar-width: thin;
+}
+
+.public-home__hero,
+.public-home__features {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.public-home__hero {
+  background-image: linear-gradient(90deg, rgb(240 250 253 / .82) 0%, rgb(230 246 250 / .58) 42%, rgb(230 246 250 / .16) 78%), url('/assets/login/clinical-cover-v3.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+@media (min-width: 2300px), (min-resolution: 1.5dppx) and (min-width: 601px) {
+  .public-home__hero {
+    background-image: linear-gradient(90deg, rgb(240 250 253 / .82) 0%, rgb(230 246 250 / .58) 42%, rgb(230 246 250 / .16) 78%), url('/assets/login/clinical-cover-v3-large.webp');
+  }
+}
+
+.public-home__hero-shell {
+  width: min(calc(100% - clamp(48px, 11vw, 240px)), 1640px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(28px, 4.1vh, 70px) 0 clamp(18px, 2.6vh, 42px);
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+}
+
+.public-home__hero-top,
+.public-home__brand,
+.public-home__hero-foot {
+  display: flex;
+  align-items: center;
+}
+
+.public-home__hero-top {
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.public-home__brand {
+  min-width: 0;
+  gap: clamp(16px, 2vw, 34px);
+}
+
+.public-home__brand img {
+  width: clamp(170px, 12vw, 242px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.public-home__brand span {
+  color: var(--azure-primary);
+  font-size: clamp(12px, .88vw, 16px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.public-home__hero-foot button {
+  padding: 9px 0;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--azure-secondary);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.public-home__hero-foot button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.public-home__hero-main {
+  padding: clamp(32px, 5vh, 90px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 23vw, 420px);
+  align-items: center;
+  gap: clamp(42px, 6vw, 160px);
+}
+
+.public-home__hero-copy {
+  min-width: 0;
+  transform: translate3d(0, var(--intro-shift, 0), 0);
+  opacity: var(--intro-opacity, 1);
+}
+
+.public-home__eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--azure-secondary);
+  font-size: clamp(11px, .75vw, 14px);
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.public-home__eyebrow > span {
+  width: 26px;
+  height: 2px;
+  flex: none;
+  background: var(--azure-primary);
+}
+
+.public-home__hero h1 {
+  margin: clamp(27px, 4.2vh, 58px) 0 clamp(22px, 3.6vh, 42px);
+  color: var(--azure-secondary);
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "SimSun", serif;
+  font-size: clamp(52px, 4.6vw, 91px);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: 1.29;
+}
+
+.public-home__hero h1 em {
+  color: var(--azure-secondary);
+  font-style: normal;
+}
+
+.public-home__lead {
+  margin: 0;
+  color: var(--azure-muted);
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 2;
+}
+
+.public-home__topics {
+  margin: clamp(20px, 3vh, 34px) 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  color: var(--azure-primary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.public-home__topics i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--azure-primary);
+}
+
+.public-home__auth-card {
+  width: 100%;
+  padding: clamp(28px, 2.6vw, 42px);
+  border: 1px solid rgb(255 255 255 / .863);
+  border-radius: 27px;
+  background: rgb(255 255 255 / .922);
+  box-shadow: 0 28px 75px rgb(46 103 255 / .106), inset 0 1px var(--azure-white);
+  backdrop-filter: blur(18px);
+}
+
+.public-home__auth-brand {
+  width: clamp(136px, 11vw, 170px);
+  height: auto;
+  display: block;
+}
+
+.public-home__auth-divider {
+  height: 1px;
+  margin: 25px 0 27px;
+  background: linear-gradient(90deg, rgb(46 103 255 / .1), var(--azure-card));
+}
+
+.public-home__auth-eyebrow {
+  margin: 0 0 8px;
+  color: var(--azure-secondary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.public-home__auth-card h2 {
+  margin: 0;
+  color: var(--azure-secondary);
+  font-size: clamp(25px, 1.65vw, 31px);
+  line-height: 1.35;
+}
+
+.public-home__auth-desc {
+  margin: 9px 0 25px;
+  color: var(--azure-primary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.public-home__login {
+  min-height: 48px;
+  padding: 5px 17px 5px 14px;
+  border: 1px solid var(--azure-primary);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  color: var(--azure-white);
+  background: var(--azure-primary);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.public-home__login:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--azure-primary);
+  box-shadow: 0 12px 22px rgb(46 103 255 / .2);
+}
+
+.public-home__login:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.public-home__login img {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--azure-white);
+}
+
+.public-home__login span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.public-home__login--hero {
+  position: relative;
+  width: 100%;
+  padding-inline: 0;
+  justify-content: center;
+}
+
+.public-home__login--hero img {
+  position: absolute;
+  left: 14px;
+}
+
+.public-home__auth-note {
+  margin: 13px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: rgb(14 20 43 / .68);
+  font-size: 11px;
+}
+
+.public-home__auth-note svg {
+  width: 12px;
+  height: 12px;
+}
+
+.public-home__status {
+  margin-top: 17px;
+  padding: 10px 12px;
+  border: 1px solid var(--azure-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  color: var(--azure-secondary);
+  background: var(--azure-card);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.public-home__status button,
+.public-home__footer-status button {
+  padding: 0;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--azure-secondary);
+  background: transparent;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.public-home__status svg,
+.public-home__footer-status svg {
+  width: 13px;
+  height: 13px;
+}
+
+.public-home__hero-foot {
+  position: relative;
+  min-height: 38px;
+  justify-content: center;
+  gap: 20px;
+  color: var(--azure-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.public-home__hero-foot > span {
+  position: absolute;
+  right: 0;
+}
+
+.public-home__features {
+  padding: clamp(40px, 5vh, 76px) 24px 32px;
+  background: radial-gradient(ellipse 45% 45% at 0 70%, var(--azure-card), transparent 96%), radial-gradient(ellipse 45% 40% at 100% 0, var(--azure-card), transparent 96%), var(--azure-card);
+}
+
+.public-home__features-inner {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.public-home__features-heading {
+  margin: 0 auto clamp(22px, 3vh, 34px);
+  text-align: center;
+}
+
+.public-home__features-heading h2 {
+  margin: 11px 0 0;
+  color: var(--azure-secondary);
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "SimSun", serif;
+  font-size: clamp(34px, 3.2vw, 50px);
+  letter-spacing: -.045em;
+  line-height: 1.25;
+}
+
+.public-home__features-heading > p:last-child {
+  margin: 10px 0 0;
+  color: rgb(14 20 43 / .68);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.public-home__preview-perspective {
+  width: min(100%, 1200px, 90dvh);
+  margin: 0 auto;
+  perspective: clamp(1000px, 115vw, 5200px);
+}
+
+.public-home__preview {
+  position: relative;
+  padding: 11px;
+  border: 1px solid var(--azure-secondary);
+  border-radius: 32px;
+  background: var(--azure-secondary);
+  box-shadow: 0 8px 0 var(--azure-secondary), 0 38px 75px rgb(46 103 255 / .188);
+  transform: translate3d(0, var(--preview-shift, 144px), 0) rotateX(var(--preview-tilt, 62deg)) scale(var(--preview-scale, .64));
+  transform-origin: center top;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.public-home__preview::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--azure-secondary);
+  transform: translateX(-50%);
+}
+
+.public-home__preview-surface {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--azure-card);
+}
+
+.public-home__preview-surface img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.public-home__footer-cta {
+  width: min(100%, 1200px, 90dvh);
+  min-height: 102px;
+  margin: 25px auto 0;
+  padding: 18px 22px;
+  border: 1px solid var(--azure-border);
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgb(255 255 255 / .949);
+  box-shadow: 0 18px 38px rgb(46 103 255 / .071);
+}
+
+.public-home__footer-cta > div {
+  min-width: 0;
+}
+
+.public-home__footer-cta > div > span {
+  margin-bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--azure-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.public-home__footer-cta > div > span svg {
+  width: 12px;
+  height: 12px;
+}
+
+.public-home__footer-cta strong {
+  display: block;
+  color: var(--azure-secondary);
+  font-size: clamp(18px, 1.55vw, 25px);
+  line-height: 1.3;
+}
+
+.public-home__footer-cta p {
+  margin: 5px 0 0;
+  color: rgb(14 20 43 / .68);
+  font-size: 12px;
+}
+
+.public-home__login--footer {
+  min-width: 185px;
+  flex: none;
+  justify-content: center;
+}
+
+.public-home__footer-status {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  color: var(--azure-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.public-home__legal {
+  margin: 13px 0 0;
+  color: rgb(14 20 43 / .68);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+@media (min-width: 2300px) and (min-height: 1200px) {
+  .public-home__hero-shell { width: min(84vw, 3000px); padding-block: clamp(58px, 4.1vh, 100px) clamp(34px, 2.8vh, 64px); }
+  .public-home__brand img { width: clamp(260px, 9vw, 350px); }
+  .public-home__brand span { font-size: clamp(18px, .75vw, 27px); }
+  .public-home__hero-main { grid-template-columns: minmax(0, 1fr) clamp(500px, 18vw, 660px); gap: clamp(140px, 9vw, 350px); }
+  .public-home__eyebrow { font-size: clamp(17px, .68vw, 25px); }
+  .public-home__eyebrow > span { width: 42px; }
+  .public-home__hero h1 { font-size: clamp(104px, 3.5vw, 145px); }
+  .public-home__lead { font-size: clamp(23px, .87vw, 32px); }
+  .public-home__topics { font-size: clamp(18px, .64vw, 25px); gap: 17px; }
+  .public-home__auth-card { padding: clamp(42px, 2.2vw, 75px); border-radius: 36px; }
+  .public-home__auth-brand { width: clamp(210px, 7vw, 285px); }
+  .public-home__auth-divider { margin-block: 37px; }
+  .public-home__auth-eyebrow { font-size: clamp(17px, .58vw, 22px); }
+  .public-home__auth-card h2 { font-size: clamp(37px, 1.35vw, 52px); }
+  .public-home__auth-desc { margin-bottom: 34px; font-size: clamp(17px, .58vw, 22px); }
+  .public-home__login--hero { min-height: 68px; font-size: clamp(18px, .68vw, 25px); }
+  .public-home__login--hero img { width: 47px; height: 47px; }
+  .public-home__auth-note { font-size: 17px; }
+  .public-home__hero-foot { font-size: clamp(16px, .6vw, 22px); }
+  .public-home__hero-foot button { font-size: clamp(17px, .63vw, 24px); }
+  .public-home__features { padding-top: clamp(68px, 5vh, 110px); }
+  .public-home__features-inner { width: min(85vw, 1800px); }
+  .public-home__features-heading h2 { font-size: clamp(60px, 2.25vw, 90px); }
+  .public-home__features-heading > p:last-child { font-size: clamp(19px, .75vw, 29px); }
+  .public-home__preview-perspective,
+  .public-home__footer-cta { width: min(100%, 1680px, 86dvh); }
+  .public-home__preview { padding: 16px; border-radius: 43px; }
+  .public-home__preview-surface { border-radius: 30px; }
+  .public-home__footer-cta { min-height: 152px; margin-top: 36px; padding-inline: 40px; border-radius: 26px; }
+  .public-home__footer-cta > div > span { font-size: 15px; }
+  .public-home__footer-cta strong { font-size: 33px; }
+  .public-home__footer-cta p { font-size: 18px; }
+  .public-home__login--footer { min-height: 65px; min-width: 245px; font-size: 20px; }
+  .public-home__login--footer img { width: 46px; height: 46px; }
+  .public-home__legal { font-size: 16px; }
+}
+
+@media (max-width: 900px) {
+  .public-home__hero-shell { width: min(calc(100% - 48px), 720px); }
+  .public-home__hero-main { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(24px, 4vh, 44px); }
+  .public-home__hero h1 { font-size: clamp(48px, 7.1vw, 66px); }
+  .public-home__auth-card { max-width: 420px; align-self: flex-end; }
+}
+
+@media (max-width: 600px) {
+  .public-home__hero { background-image: linear-gradient(90deg, rgb(240 250 253 / .94), rgb(230 246 250 / .74)), url('/assets/login/clinical-cover-v3-mobile.webp'); background-position: right center; }
+  .public-home__hero-shell { width: calc(100% - 36px); padding: 20px 0 14px; }
+  .public-home__hero-top { gap: 12px; }
+  .public-home__brand { gap: 10px; }
+  .public-home__brand img { width: 135px; }
+  .public-home__brand span { font-size: 9px; letter-spacing: 0; }
+  .public-home__hero-main { padding: 30px 0 22px; gap: 26px; }
+  .public-home__eyebrow { font-size: 10px; gap: 8px; letter-spacing: .07em; }
+  .public-home__eyebrow > span { width: 18px; }
+  .public-home__hero h1 { margin: 20px 0 16px; font-size: clamp(31px, 8.6vw, 48px); line-height: 1.33; }
+  .public-home__lead { font-size: 12px; line-height: 1.8; }
+  .public-home__topics { margin-top: 16px; font-size: 10px; gap: 7px; }
+  .public-home__auth-card { max-width: none; padding: 19px 21px 16px; border-radius: 19px; }
+  .public-home__auth-brand { width: 122px; }
+  .public-home__auth-divider { margin: 14px 0 15px; }
+  .public-home__auth-eyebrow { margin-bottom: 4px; font-size: 10px; }
+  .public-home__auth-card h2 { font-size: 22px; }
+  .public-home__auth-desc { margin: 4px 0 13px; font-size: 11px; }
+  .public-home__login--hero { min-height: 42px; font-size: 12px; }
+  .public-home__login--hero img { width: 28px; height: 28px; }
+  .public-home__auth-note { margin-top: 8px; font-size: 9px; }
+  .public-home__hero-foot { font-size: 9px; }
+  .public-home__hero-foot > span:last-child { display: none; }
+  .public-home__hero-foot button { font-size: 10px; }
+  .public-home__features { padding: 30px 14px 20px; }
+  .public-home__features-heading { margin-bottom: 19px; }
+  .public-home__features-heading h2 { margin-top: 8px; font-size: clamp(27px, 7vw, 36px); }
+  .public-home__features-heading > p:last-child { margin-top: 7px; font-size: 11px; }
+  .public-home__preview { padding: 6px; border-radius: 18px; }
+  .public-home__preview-surface { border-radius: 11px; }
+  .public-home__footer-cta { min-height: 0; margin-top: 18px; padding: 16px; border-radius: 14px; flex-direction: column; align-items: stretch; gap: 12px; }
+  .public-home__footer-cta strong { font-size: 19px; }
+  .public-home__footer-cta p { font-size: 10px; }
+  .public-home__login--footer { width: 100%; min-height: 41px; font-size: 12px; }
+  .public-home__login--footer img { width: 28px; height: 28px; }
+  .public-home__legal { font-size: 9px; }
+}
+
+@media (max-width: 370px) {
+  .public-home__brand img { width: 112px; }
+  .public-home__brand span { display: none; }
+  .public-home__hero h1 { font-size: 30px; }
+  .public-home__topics { gap: 5px; }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .public-home__hero h1 { margin-block: 20px; font-size: clamp(51px, 4.3vw, 74px); }
+  .public-home__hero-main { padding-block: 20px; }
+  .public-home__auth-card { padding: 25px 28px; }
+  .public-home__auth-divider { margin-block: 19px; }
+  .public-home__features { padding-top: 30px; }
+  .public-home__features-heading { margin-bottom: 17px; }
+  .public-home__features-heading h2 { font-size: 38px; }
+  .public-home__preview-perspective,
+  .public-home__footer-cta { width: min(100%, 1200px, 82dvh); }
+  .public-home__footer-cta { min-height: 90px; margin-top: 16px; padding-block: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-home__hero-copy,
+  .public-home__preview { transform: none !important; opacity: 1 !important; }
+  .public-home__login { transition: none; }
+}

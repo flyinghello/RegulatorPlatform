@@ -1,0 +1,36 @@
+.file-upload-card { width: 100%; min-width: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--azure-border); border-radius: 14px; color: var(--azure-secondary); background: var(--azure-white); box-shadow: 0 8px 24px rgb(46 103 255 / .05); }
+.file-upload-card__heading { display: flex; align-items: center; gap: 13px; }
+.file-upload-card__heading > div { min-width: 0; }
+.file-upload-card__heading h3 { margin: 0; font-size: 16px; }
+.file-upload-card__heading p { margin: 4px 0 0; color: var(--azure-muted); font-size: 12px; line-height: 1.5; }
+.file-upload-card__icon { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; color: var(--azure-primary); background: var(--azure-card); }
+.file-upload-card__icon svg { width: 22px; }
+.file-upload-card__drop { min-height: 160px; margin-top: 17px; padding: 18px; border: 2px dashed rgb(46 103 255 / .65); border-radius: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; background: var(--azure-card); transition: background .18s, border-color .18s; }
+.file-upload-card__drop.is-dragging { border-color: var(--azure-primary); background: var(--azure-card); }
+.file-upload-card__drop.is-disabled { opacity: .68; }
+.file-upload-card__drop > svg { width: 30px; height: 30px; margin-bottom: 3px; color: var(--azure-primary); }
+.file-upload-card__drop strong { font-size: 13px; }
+.file-upload-card__drop span { color: var(--azure-primary); font-size: 11px; }
+.file-upload-card__drop button { min-height: 36px; margin-top: 7px; padding: 0 15px; border: 1px solid rgb(46 103 255 / .65); border-radius: 8px; color: var(--azure-primary); background: var(--azure-white); cursor: pointer; font-weight: 700; }
+.file-upload-card__drop button:hover:not(:disabled) { background: var(--azure-card); }
+.file-upload-card__queue { min-width: 0; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--azure-border); }
+.file-upload-card__summary { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--azure-muted); font-size: 12px; }
+.file-upload-card__state { padding: 3px 7px; border-radius: 5px; background: var(--azure-card); font-weight: 700; }
+.file-upload-card__state--uploading, .file-upload-card__state--processing { color: var(--azure-primary); background: var(--azure-card); }
+.file-upload-card__state--completed { color: var(--azure-secondary); background: var(--azure-card); }
+.file-upload-card__state--error { color: var(--azure-danger); background: rgb(198 40 40 / .09); }
+.file-upload-card__queue ul { margin: 0; padding: 0; list-style: none; }
+.file-upload-card__queue li { min-width: 0; min-height: 54px; border-top: 1px solid var(--azure-border); display: flex; align-items: center; gap: 10px; }
+.file-upload-card__file-icon { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 7px; display: grid; place-items: center; color: var(--azure-primary); background: var(--azure-card); }
+.file-upload-card__file-icon svg { width: 17px; }
+.file-upload-card__file-name { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.file-upload-card__file-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.file-upload-card__file-name small { color: var(--azure-muted); font-size: 11px; }
+.file-upload-card__queue li button { width: 34px; height: 34px; flex: 0 0 auto; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: var(--azure-primary); background: transparent; cursor: pointer; }
+.file-upload-card__queue li button:hover:not(:disabled) { color: var(--azure-secondary); background: var(--azure-card); }
+.file-upload-card__queue li button svg, .file-upload-card__check { width: 17px; height: 17px; }
+.file-upload-card__check { color: var(--azure-secondary); }
+.file-upload-card__progress { height: 6px; margin-top: 11px; overflow: hidden; border-radius: 999px; background: var(--azure-card); }
+.file-upload-card__progress > span { height: 100%; display: block; border-radius: inherit; background: var(--azure-primary); transition: width .12s linear; }
+.file-upload-card__progress-label { margin: 6px 0 0; color: var(--azure-primary); font-size: 11px; }
+@media (max-width: 620px) { .file-upload-card__drop { min-height: 146px; }.file-upload-card { padding: 14px; } }

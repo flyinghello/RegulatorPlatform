@@ -1,0 +1,57 @@
+schema: spec-driven
+
+context: |
+  产品：扬规引学法规学习平台，面向组织成员建立“课程/直播学习 → 法规问答
+  → 随堂思考 → 闯关 → 个人学习记录”的闭环。角色仅为普通用户、培训管理员、
+  系统管理员；权限和个人学习数据必须在服务端强制隔离。
+
+  前端：React 19、TypeScript、Vite 8；根目录 npm scripts 为 dev、build、lint、
+  preview。保留既有城市学习地图与精灵交互。已有直播管理/学习、科技馆视频、
+  回放播放器、法规图书馆流式问答等局部能力，部分数据仍为 localStorage、
+  IndexedDB 或演示数据，不能误称为已上线的多用户功能。
+
+  后端：FastAPI/Python，当前仅完成 M1 身份、课程和学习进度的 SQLite 本地基础。
+  飞书网页 OAuth、平台 HttpOnly 会话、角色权限和跨设备持久记录是 P0；生产仍需
+  PostgreSQL、对象存储、worker 与真实部署配置。禁止把浏览器本地身份或演示统计
+  当作生产事实。
+
+  优先级：先完成身份与记录、云端课程/直播、可控视频和真实个人记录；再完成精灵
+  互动及视频定点提问；随后完成 AI 出题人工审核、闯关、法规图书馆持久历史及运营。
+  题目和视频均须来源可追溯，答题前提示不得泄露答案；法规问答需展示引用并在
+  依据不足时说明限制。
+
+  主要依据：docs/product/01-产品需求文档-PRD.md、
+  docs/product/02-技术设计文档.md、docs/product/03-需求规格说明书.md、
+  docs/待实现清单.md 和 server/README.md。创建任何变更前先阅读相关文档；明确
+  区分“当前实现/原型”和“目标需求”，并保持用户已有未提交改动不被覆盖。
+
+rules:
+  proposal:
+    - State the affected product priority (P0/P1/P2), user role, and non-goals.
+    - Identify whether each affected capability is existing, partial/prototype, or new.
+  design:
+    - Include authorization, data-isolation, persistence, and source-traceability implications where applicable.
+  tasks:
+    - Include verification for both frontend and FastAPI changes when a change crosses the boundary.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

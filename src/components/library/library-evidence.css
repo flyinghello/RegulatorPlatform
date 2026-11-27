@@ -1,0 +1,66 @@
+.library-document-evidence {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--azure-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+
+.library-book-page__summary .library-document-evidence .library-markdown,
+.library-book-chat__message .library-document-evidence :where(p) {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.library-document-evidence .library-markdown { min-width: 0; max-width: 100%; }
+.library-document-evidence .library-markdown :is(pre, table) { max-width: 100%; overflow: auto; }
+.library-document-evidence .library-markdown :is(ul, ol) { padding-inline-start: 1.5em; }
+.library-document-evidence .library-markdown p { white-space: normal; }
+.library-document-evidence__coverage { margin-bottom: 16px; padding: 11px; border: 1px solid var(--azure-border); border-radius: 9px; background: var(--azure-card); }
+.library-document-evidence__coverage-heading { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.library-document-evidence__coverage-heading > span { color: var(--azure-muted); font-size: var(--text-caption); }
+.library-document-evidence__coverage > ul { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.library-document-evidence__coverage > ul > li { min-width: 0; }
+.library-document-evidence .library-document-evidence__coverage strong,
+.library-document-evidence .library-document-evidence__source-heading strong { font-size: var(--text-body); font-weight: var(--weight-medium); }
+.library-document-evidence .library-document-evidence__mode { margin: 3px 0; color: var(--azure-primary); font-size: var(--text-body); font-weight: var(--weight-medium); }
+.library-document-evidence__warnings { margin-top: 6px; padding: 7px 9px; border-left: 2px solid var(--azure-primary); background: var(--azure-white); }
+.library-document-evidence__warnings ul { margin: 4px 0 0; padding-inline-start: 1.3em; }
+.library-document-evidence .library-document-evidence__meta,
+.library-document-evidence .library-document-evidence__legacy { margin: 5px 0; color: var(--azure-muted); font-size: var(--text-caption); line-height: var(--leading-body); }
+.library-document-evidence__legacy { margin-block: 10px; }
+.library-document-evidence__references { margin-top: 14px; border-top: 1px solid var(--azure-border); }
+.library-document-evidence__toggle,
+.library-document-evidence__source-toggle { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-width: 0; min-height: 38px; padding: 9px 0; border: 0; color: var(--azure-primary); background: transparent; font: inherit; font-size: var(--text-body); line-height: var(--leading-body); text-align: left; cursor: pointer; }
+.library-document-evidence__toggle { align-items: center; justify-content: space-between; }
+.library-document-evidence__toggle svg,
+.library-document-evidence__source-toggle > svg { flex: none; margin-top: 2px; }
+.library-document-evidence__sources { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.library-document-evidence__sources > li { min-width: 0; padding: 0 9px; border: 1px solid var(--azure-border); border-radius: 8px; background: var(--azure-white); }
+.library-document-evidence__sources > li.is-expanded { border-color: var(--azure-primary); }
+.library-document-evidence__source-id { flex: none; font-weight: var(--weight-medium); }
+.library-document-evidence__source-heading { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.library-document-evidence__source-heading > span { color: var(--azure-muted); font-size: var(--text-caption); }
+.library-document-evidence__source-body { min-width: 0; padding: 0 0 10px; }
+.library-document-evidence__version { margin-bottom: 8px; color: var(--azure-muted); font-size: var(--text-caption); }
+.library-document-evidence__version summary { min-height: 28px; padding-block: 4px; cursor: pointer; }
+.library-document-evidence__version code { display: block; font-family: var(--font-mono); font-size: var(--text-caption); overflow-wrap: anywhere; }
+.library-document-evidence .library-document-evidence__excerpt { margin: 5px 0 10px; padding-left: 9px; border-left: 2px solid var(--azure-border); white-space: pre-wrap; font-size: var(--text-body); }
+.library-document-evidence__full-text pre { box-sizing: border-box; max-width: 100%; max-height: 24rem; margin: 6px 0; padding: 10px; border: 1px solid var(--azure-border); border-radius: 6px; background: var(--azure-card); font-family: var(--font-ui); font-size: var(--text-body); line-height: var(--leading-body); white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
+.library-document-evidence .library-document-evidence__status { color: var(--azure-muted); font-size: var(--text-body); }
+.library-document-evidence__error { margin: 9px 0; color: var(--azure-danger); }
+.library-document-evidence__error button { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-top: 6px; padding: 5px 8px; border: 1px solid var(--azure-border); border-radius: 6px; color: var(--azure-primary); background: var(--azure-white); font: inherit; font-size: var(--text-body); cursor: pointer; }
+.library-document-evidence__file-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 6px; color: var(--azure-primary); font-size: var(--text-body); }
+.library-document-evidence__file-link svg { flex: none; }
+.library-document-evidence :is(button, a, summary, pre):focus-visible { outline: 2px solid var(--azure-primary); outline-offset: 2px; }
+.library-document-evidence .library-inline-source-reference { display: inline; padding: 0 2px; color: var(--azure-primary); font-size: inherit; font-weight: var(--weight-medium); }
+
+@media (max-width: 380px) {
+  .library-document-evidence__coverage { padding: 8px; }
+  .library-document-evidence__source-toggle { flex-wrap: wrap; gap: 4px; }
+  .library-document-evidence__source-heading { flex-basis: calc(100% - 22px); order: 3; }
+  .library-document-evidence__source-toggle > svg { margin-left: auto; }
+}

@@ -1,0 +1,399 @@
+/* Azure Mono: the reference palette, with orange for warnings and red for errors. */
+:root {
+  color-scheme: light;
+  --azure-primary: #2e67ff;
+  --azure-secondary: #0e142b;
+  --azure-white: #ffffff;
+  --azure-canvas: #fcfcfc;
+  --azure-card: #fafafa;
+  --azure-border: #e7e4e4;
+  --azure-warning: #ff6c35;
+  --azure-danger: #c62828;
+  --azure-primary-text: var(--azure-primary);
+  --azure-primary-hover: var(--azure-primary);
+  --azure-input: var(--azure-border);
+  --azure-ring: var(--azure-primary);
+  --azure-muted: rgb(14 20 43 / .68);
+  --azure-tint: rgb(46 103 255 / .08);
+  --azure-tint-strong: rgb(46 103 255 / .14);
+  --azure-subtle: var(--azure-card);
+  --azure-grid: rgb(46 103 255 / .14);
+  --azure-orbit: rgb(46 103 255 / .48);
+  --azure-radius-card: 1.3rem;
+  --azure-radius-control: .8rem;
+  --azure-radius-pill: 999px;
+  --blue: var(--azure-primary);
+  --deep-blue: var(--azure-secondary);
+  --cream: var(--azure-canvas);
+  --glass: var(--azure-white);
+  --line: var(--azure-border);
+  --shadow: 0 14px 42px rgb(14 20 43 / .07);
+  color: var(--azure-secondary);
+  background: var(--azure-canvas);
+}
+
+.page,
+.admin-app,
+.public-home { font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+
+.page .glass-card,
+.page .home-hero,
+.page .place-card,
+.page .journey-card,
+.page .schedule-list,
+.page .live-showcase,
+.page .badge-wall,
+.admin-app .admin-panel,
+.admin-app .admin-overview__header,
+.admin-app .admin-overview__card,
+.admin-app .admin-overview__chart,
+.admin-app .file-upload-card,
+.library-conversation,
+.library-evidence,
+.library-regulation-card,
+.login-card { border-radius: var(--azure-radius-card); }
+
+.admin-app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.semi-input),
+.admin-app textarea,
+.admin-app select,
+.ui-date-picker:not(.ui-date-picker-range) .semi-input-wrapper,
+.ui-date-picker-range .semi-datepicker-range-input { border-radius: var(--azure-radius-control); }
+
+.admin-app .admin-primary,
+.admin-app .admin-exit,
+.home-hero__actions button,
+.login-card__button { border-radius: var(--azure-radius-pill); }
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible { outline: 3px solid var(--azure-ring); outline-offset: 2px; }
+
+.page,
+.page.growth-page {
+  color: var(--azure-secondary);
+  background: var(--azure-canvas);
+}
+.page .topbar,
+.page-night .topbar { background: #fff; border-color: var(--azure-border); box-shadow: 0 4px 24px #0e142b0a; }
+.topbar .topbar-back:not(:disabled) { border-color: var(--azure-primary); background: var(--azure-primary); color: #fff; }
+.topbar .topbar-back:not(:disabled):hover { background: var(--azure-primary-hover); }
+.topbar .topbar-tools > button,
+.topbar .topbar-tools .profile { border-color: var(--azure-border); color: var(--azure-secondary); }
+.topbar .topbar-tools .tool-assistant { border-color: var(--azure-tint-strong); color: var(--azure-primary); background: var(--azure-tint); }
+.topbar .topbar-tools .profile { color: #fff; background: var(--azure-secondary); }
+.topbar .account-menu__panel button:hover { background: var(--azure-tint); }
+.topbar .account-menu__panel button:last-child { color: var(--azure-secondary); }
+.account-menu__panel { border-color: var(--azure-border); box-shadow: 0 18px 38px #0e142b1c; }
+.account-menu__identity { border-color: var(--azure-border); }
+
+.page .page-content.page-content--unified > .glass-card,
+.page .page-content.page-content--unified > .library-chat-shell .library-regulation-shelf__panel,
+.page.live-page .live-showcase,
+.page.live-page .schedule-list,
+.page.growth-page .page-content.page-content--unified > .badge-wall {
+  border-color: var(--azure-border);
+  background: var(--azure-card);
+  box-shadow: 0 12px 36px #0e142b0c;
+}
+.home-hero { border-color: var(--azure-border); background: var(--azure-card); }
+.home-hero__copy > span,
+.home-section-title > div > span,
+.home-page .place-icon,
+.study-trend__heading span { color: var(--azure-primary); }
+.home-hero__copy h2,
+.home-section-title h3,
+.live-showcase-heading h2,
+.museum-gallery h2,
+.journal-title h2,
+.collection h3,
+.page.growth-page .badge-wall h2 { color: var(--azure-secondary); }
+.home-hero__actions button:first-child,
+.floor-list .museum-floor-toggle.active,
+.collection-link,
+.mascot-chat__message.is-user,
+.mascot-chat form button { border-color: var(--azure-primary); color: #fff; background: var(--azure-primary); }
+.home-hero__actions button:not(:first-child),
+.live-showcase-heading > button { border-color: var(--azure-primary); color: var(--azure-primary); background: #fff; }
+.home-hero__art { background: url('/assets/workbench-clinical-v3.webp') 58% center / cover no-repeat; }
+.home-hero__art::before,
+.home-hero__art::after { border-color: var(--azure-orbit); }
+.home-hero__art > span { background: var(--azure-primary); box-shadow: 0 19px 36px #2e67ff38; }
+.home-hero__art i { border-color: var(--azure-tint-strong); color: var(--azure-secondary); }
+.home-page .place-card,
+.home-page .journey-card,
+.library-regulation-card,
+.metric-grid article,
+.study-trend,
+.records-list,
+.collection,
+.page.growth-page .badge-wall li {
+  border-color: var(--azure-border);
+  background: #fff;
+}
+.home-page .place-card:hover,
+.library-regulation-card:hover { border-color: var(--azure-primary); }
+.home-page .place-icon,
+.floor-list .museum-floor-toggle,
+.quest-progress,
+.page.growth-page .badge-wall header > strong,
+.mascot-chat__message.is-assistant { background: var(--azure-tint); }
+.adventure-banner { background: linear-gradient(105deg, var(--azure-tint), var(--azure-card)); }
+.route-stop button { border-color: var(--azure-border); background: #fff; }
+.quest-heading span,
+.quest-progress strong,
+.route-number,
+.route-copy small,
+.route-action { color: var(--azure-primary); }
+.quest-heading-actions > strong { color: var(--azure-secondary); background: var(--azure-tint); }
+.quest-heading-actions > button { border-color: var(--azure-border); color: var(--azure-primary); background: #fff; }
+.quest-progress > div,
+.route-copy p { color: var(--azure-muted); }
+.quest-progress > i { background: var(--azure-primary); box-shadow: 0 2px 6px #2e67ff30; }
+.adventure-banner { border-color: var(--azure-border); color: var(--azure-secondary); }
+.adventure-emblem { background: var(--azure-primary); box-shadow: 0 8px 15px #2e67ff30; }
+.adventure-banner small { color: var(--azure-muted); }
+.adventure-banner > svg { color: var(--azure-primary); }
+.quest-route::before { background: repeating-linear-gradient(to bottom, var(--azure-primary) 0 13px, transparent 13px 22px); }
+.route-rail::before { background: var(--azure-primary); }
+.route-rail span { border-color: #fff; background: var(--azure-primary); box-shadow: 0 5px 12px #2e67ff35; }
+.route-stop.passed .route-rail span { color: var(--azure-white); background: var(--azure-primary); }
+.route-stop.available .route-rail span { color: var(--azure-white); background: var(--azure-primary); }
+.route-stop button { color: var(--azure-secondary); box-shadow: 0 9px 22px #0e142b12; }
+.route-stop button:hover:not(:disabled) { border-color: var(--azure-primary); box-shadow: 0 15px 28px #0e142b1c; }
+.route-copy b { color: var(--azure-secondary); }
+.quest-state button,
+.quest-card button,
+.attempt-actions button,
+.attempt-result button { color: var(--azure-primary); background: var(--azure-tint); }
+.attempt-actions .quest-primary,
+.quest-summary button { color: #fff; background: var(--azure-primary); }
+.quest-index { background: var(--azure-primary); }
+.quest-card.passed .quest-index { color: var(--azure-white); background: var(--azure-primary); }
+.quest-options label.selected { border-color: var(--azure-primary); background: var(--azure-tint); }
+.quest-options input { accent-color: var(--azure-primary); }
+.quest-feedback.correct { border-color: var(--azure-primary); }
+.quest-feedback.incorrect { border-color: var(--azure-danger); }
+.metric-grid strong,
+.page.growth-page .badge-wall header > strong,
+.page.growth-page .badge-wall figcaption small { color: var(--azure-primary); }
+.page.growth-page .badge-wall figcaption strong { color: var(--azure-secondary); }
+.page.growth-page .badge-wall figcaption span { color: var(--azure-secondary); }
+.page.growth-page .badge-wall li.locked figcaption span { color: var(--azure-muted); }
+.mascot-chat { border-color: var(--azure-border); box-shadow: 0 20px 60px #0e142b2b; }
+.mascot-chat > header,
+.mascot-chat__welcome { border-color: var(--azure-border); background: var(--azure-card); }
+.mascot-chat__welcome strong,
+.mascot-chat__welcome button { color: var(--azure-primary); }
+.mascot-chat__welcome button { border-color: var(--azure-border); }
+.mascot-chat__welcome button:hover { background: var(--azure-tint); }
+.mascot-chat textarea { border-color: var(--azure-input); color: var(--azure-secondary); }
+.mascot-chat textarea:focus-visible { border-color: var(--azure-primary); }
+
+/* Content opened from the seven learning areas follows the same surfaces. */
+.library-regulation-shelf,
+.library-regulation-shelf__heading,
+.library-book-page,
+.library-book-page__summary,
+.pdf-reader { background: var(--azure-canvas); color: var(--azure-secondary); }
+.library-simple-chat,
+.library-book-page__header,
+.library-book-page__text,
+.library-regulation-card,
+.library-chat-modal__panel { border-color: var(--azure-border); background: #fff; }
+.library-simple-chat > header,
+.library-book-page__summary { border-color: var(--azure-border); }
+.library-ai-query,
+.library-chat-close,
+.library-book-publish,
+.library-key-dialog form > div button:last-child { border-color: var(--azure-primary); color: #fff; background: var(--azure-primary); box-shadow: none; }
+.library-ai-query:hover,
+.library-chat-close:hover,
+.library-book-publish:hover:not(:disabled) { background: var(--azure-primary-hover); }
+.library-shelf-tools input,
+.library-shelf-tools select,
+.library-key-dialog input,
+.pdf-reader button { border-color: var(--azure-input); color: var(--azure-secondary); background: #fff; }
+.library-shelf-tools input:focus-visible,
+.library-shelf-tools select:focus-visible,
+.library-key-dialog input:focus { border-color: var(--azure-primary); outline-color: var(--azure-ring); }
+.library-shelf-title h3,
+.library-simple-chat h2,
+.library-simple-empty h3,
+.library-book-page__title h1,
+.library-book-page__summary h2 { color: var(--azure-secondary); }
+.live-showcase-heading span,
+.library-book-page__assistant span,
+.library-key-dialog header p,
+.records-list article svg,
+.records-aside article svg { color: var(--azure-primary); }
+.live-coverflow-controls button,
+.live-reserve-action,
+.library-key-button { border-color: var(--azure-border); color: var(--azure-primary); background: var(--azure-tint); }
+.page.live-page .schedule-list article.active { border-color: var(--azure-primary); background: var(--azure-tint); }
+.records-state button { background: var(--azure-primary); }
+
+/* Administration and sign-in remain part of the system palette. */
+.admin-app { --admin-border: var(--azure-border); --admin-muted: var(--azure-muted); --admin-primary: var(--azure-primary); color: var(--azure-secondary); background: var(--azure-canvas); }
+.admin-sidebar,
+.admin-header,
+.admin-panel,
+.admin-summary,
+.admin-summary button { border-color: var(--azure-border); background: #fff; }
+.admin-sidebar nav button.active { color: var(--azure-primary); background: var(--azure-tint); }
+.admin-sidebar nav button:hover,
+.admin-exit:hover,
+.admin-summary button:hover,
+.admin-task-list button:hover { color: var(--azure-secondary); background: var(--azure-tint); }
+.admin-header .admin-page-back,
+.admin-primary { border-color: var(--azure-primary); background: var(--azure-primary); color: #fff; }
+.admin-header .admin-page-back:hover,
+.admin-primary:hover { background: var(--azure-primary-hover); }
+.admin-account i,
+.admin-member i { color: var(--azure-primary); background: var(--azure-tint); }
+.admin-task-dot { background: var(--azure-primary); }
+.admin-task-dot.warning { background: var(--azure-warning); }
+
+.login-page { color: var(--azure-secondary); background: var(--azure-canvas); }
+.login-page__wash { background: linear-gradient(90deg, #fcfcfce0 0%, #fcfcfcae 44%, #fcfcfc26 85%); }
+.login-header__division,
+.login-story__description,
+.login-story__topics,
+.login-card__description,
+.login-card__hint,
+.login-themes__label,
+.login-footer__note { color: var(--azure-muted); }
+.login-story__eyebrow,
+.login-story h1 span,
+.login-card__welcome,
+.login-card__retry,
+.login-themes__name { color: var(--azure-primary); }
+.login-story__eyebrow span { background: var(--azure-primary); box-shadow: 0 0 18px rgb(46 103 255 / .4); }
+.login-story h1,
+.login-card h2,
+.login-themes__count { color: var(--azure-secondary); }
+.login-card { border-color: var(--azure-border); background: #fffffff0; box-shadow: 0 28px 70px #0e142b20; }
+.login-card__surface { background: linear-gradient(145deg, #ffffffdc, rgb(250 250 250 / .5)); }
+.login-card__rule { background: linear-gradient(90deg, #2e67ff50, transparent); }
+.login-card__button { border-color: var(--azure-primary); background: var(--azure-primary); box-shadow: 0 12px 24px #2e67ff38; }
+.login-themes,
+.login-footer__note { border-color: var(--azure-border); background: #fffffff0; box-shadow: 0 8px 25px #0e142b10; }
+.login-themes__arrow { color: var(--azure-primary); background: var(--azure-tint); }
+.login-themes__arrow:hover { background: var(--azure-tint-strong); }
+.login-card__button:focus-visible,
+.login-themes__arrow:focus-visible,
+.login-card__retry:focus-visible { outline-color: var(--azure-ring); }
+
+/* Keep emphasis labels blue and supporting copy in the navy scale. */
+.topbar .topbar-tools .tool-assistant,
+.home-hero__copy > span,
+.home-section-title > div > span,
+.study-trend__heading span,
+.quest-heading span,
+.quest-progress strong,
+.route-number,
+.route-copy small,
+.route-action,
+.page.growth-page .badge-wall header > strong,
+.page.growth-page .badge-wall figcaption small,
+.admin-sidebar nav button.active,
+.login-story__eyebrow,
+.login-card__welcome,
+.login-themes__name { color: var(--azure-primary-text); }
+
+.home-page .place-card > svg,
+.library-shelf-title__icon,
+.floor-list > span,
+.exhibit > span,
+.museum-gallery header > span,
+.journal-title > span,
+.live-showcase-heading span { color: var(--azure-primary-text); }
+.quest-progress-title,
+.page.growth-page .page-content,
+.library-shelf-tools label,
+.library-shelf-title h3,
+.live-showcase-empty h3 { color: var(--azure-secondary); }
+.quest-progress-action { color: var(--azure-primary-text); }
+.route-copy em,
+.records-list article > span,
+.records-aside article > span,
+.library-shelf-description { color: var(--azure-muted); }
+
+/* Orange marks work that needs attention; navy text stays readable at small sizes. */
+.admin-app .admin-status-待审核,
+.admin-app .question-status--revision { border: 1px solid var(--azure-warning); color: var(--azure-secondary); background: rgb(255 108 53 / .12); }
+.page .sync-notice { border-left-color: var(--azure-warning); color: var(--azure-secondary); background: rgb(255 108 53 / .12); }
+
+.public-home .public-home__status { border-color: rgb(198 40 40 / .5); color: var(--azure-danger); background: rgb(198 40 40 / .09); }
+.public-home .public-home__footer-status { color: var(--azure-danger); }
+.page .records-state[role="alert"] > svg,
+.page .quest-state[role="alert"] > svg,
+.admin-app .admin-empty[role="alert"] > strong,
+.page .player-control-error { color: var(--azure-danger); }
+
+.page .metric-grid article > span,
+.page .records-empty { color: var(--azure-muted); }
+.page .metric-grid article > strong { color: var(--azure-secondary); }
+
+/* The badge cells are divs.  Keep this selector more specific than the theme
+   medal treatment so a locked badge cannot inherit the coloured sprite state. */
+.page.growth-page .badge-level-cell.locked .badge-wall-medal {
+  filter: grayscale(1) brightness(.78) opacity(.42);
+}
+.page.growth-page .badge-level-cell.locked .badge-status { color: var(--azure-muted); }
+
+/* On a phone the main navigation is deliberately a single swipeable row.  The
+   labels must retain their tap size instead of being squeezed or clipped. */
+@media (max-width: 820px) {
+  .topbar .topbar-nav {
+    justify-content: flex-start;
+    width: auto;
+    max-width: 100%;
+    padding-inline: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-padding-inline: 2px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+  .topbar .topbar-nav::-webkit-scrollbar { display: none; }
+  .topbar .topbar-nav > button { flex: 0 0 auto; scroll-snap-align: start; }
+}
+
+/* The badge markup uses category divs, not the legacy ul/li selectors.  Let
+   each category reflow to two readable columns instead of keeping a 720px
+   desktop matrix that overflows a phone viewport. */
+@media (max-width: 640px) {
+  .page.growth-page .badge-wall { min-height: auto; padding: 18px 14px 24px; }
+  .page.growth-page .badge-wall header { align-items: flex-start; gap: 12px; }
+  .page.growth-page .badge-wall header > div { min-width: 0; }
+  .page.growth-page .badge-wall header p { max-width: none; font-size: 12px; line-height: 1.45; }
+  .page.growth-page .badge-wall header > strong { min-width: 76px; padding: 9px 10px; font-size: 22px; }
+  .page.growth-page .badge-matrix-scroll { margin-top: 18px; overflow: visible; }
+  .page.growth-page .badge-matrix { min-width: 0; width: 100%; }
+  .page.growth-page .badge-category-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+    padding-block: 17px;
+  }
+  .page.growth-page .badge-level-cell { min-width: 0; padding: 10px 4px; border: 1px solid var(--azure-border); border-radius: 12px; background: var(--azure-card); }
+  .page.growth-page .badge-wall-medal { width: clamp(68px, 21vw, 92px); }
+  .page.growth-page .badge-wall figure::before { top: clamp(32px, 10vw, 48px); }
+  .page.growth-page .badge-wall figcaption { gap: 3px; }
+  .page.growth-page .badge-wall figcaption strong { font-size: 12px; overflow-wrap: anywhere; }
+  .page.growth-page .badge-wall figcaption span,
+  .page.growth-page .badge-wall figcaption em { font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 380px) {
+  .page.growth-page .badge-wall header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .page.growth-page .badge-wall h2 { font-size: 26px; }
+  .page.growth-page .badge-level-cell { padding-inline: 2px; }
+  .page.growth-page .badge-wall-medal { width: min(78px, 22vw); }
+  .page.growth-page .badge-wall figcaption strong { font-size: 11px; }
+  .page.growth-page .badge-wall figcaption span,
+  .page.growth-page .badge-wall figcaption em { font-size: 9px; }
+}

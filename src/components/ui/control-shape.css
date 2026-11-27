@@ -1,0 +1,16 @@
+/* Search fields and visible buttons share the same pill shape as the admin upload action. */
+.admin-search,
+.library-shelf-tools input[type="search"],
+.quest-catalog__filters label:first-child input,
+.library-page .library-search label,
+.library-search > div:first-child input {
+  border-radius: var(--azure-radius-pill) !important;
+}
+
+/* Keep non-visual interaction layers square so they still cover their full area. */
+button:not(.admin-backdrop):not(.mascot-chat__resize-handle):not(.quest-route-card),
+input:is([type="button"], [type="submit"], [type="reset"]),
+a:is(.primary, .session-action, .public-home__login, .library-reader-download),
+.library-upload-button {
+  border-radius: var(--azure-radius-pill) !important;
+}

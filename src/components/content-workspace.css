@@ -1,0 +1,198 @@
+/* Six learning areas share one viewport-sized surface; their inner layouts stay content-specific. */
+.page .page-content.page-content--unified {
+  --workspace-gutter: clamp(16px, 4vw, 64px);
+  --workspace-padding: clamp(16px, 2vw, 36px);
+  top: calc(var(--topbar-height) + clamp(12px, 1.2vw, 20px));
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 0;
+  width: calc(100% - 2 * var(--workspace-gutter));
+  max-width: 2560px;
+  margin-inline: auto;
+  padding: var(--workspace-padding);
+  display: block;
+  border: 1px solid rgb(255 255 255 / .88);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgb(250 250 250 / .94), rgb(250 250 250 / .88));
+  box-shadow: 0 22px 65px rgb(46 103 255 / .19), inset 0 1px 0 rgb(255 255 255 / .9);
+  backdrop-filter: blur(18px) saturate(1.1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(46 103 255 / .42) transparent;
+}
+
+.page-content--unified > * { min-width: 0; }
+.page-content--unified::-webkit-scrollbar { display: block; width: 8px; }
+.page-content--unified::-webkit-scrollbar-thumb { border-radius: 8px; background: rgb(46 103 255 / .42); }
+
+/* The workspace is the only full-size surface; sections remain for structure. */
+.page .page-content.page-content--unified > .glass-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.page .page-content.page-content--unified > .records-state { min-height: min(36vh, 320px); }
+
+.page.live-page .live-showcase,
+.page.live-page .schedule-list { width: 100%; max-width: 2160px; }
+.page.live-page .live-coverflow { max-width: 1800px; margin-inline: auto; }
+.page.live-page .page-content--unified > .schedule-list {
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-top: 24px;
+  border-top: 1px solid rgb(46 103 255 / .2);
+}
+
+.page.explain-page .page-content--unified {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 24px;
+}
+.page.explain-page .museum-gallery { width: 100%; max-width: 1800px; justify-self: center; }
+.page.explain-page .page-content--unified > .museum-gallery {
+  padding-left: 24px;
+  border-left: 1px solid rgb(46 103 255 / .2);
+}
+
+/* Keep the course guide available while its own long list scrolls independently.
+   The course topic deliberately remains part of the workspace scroll. */
+/* The guide becomes an independent scroller only while the workspace is a
+   two-column layout.  In the stacked layout it must flow with the gallery so
+   the page has exactly one vertical scroll container. */
+@media (min-width: 1101px) {
+  .page.explain-page .page-content--unified > .floor-list {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: calc(100dvh - var(--topbar-height) - 2 * clamp(18px, 3vw, 44px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+
+  .page.explain-page .page-content--unified > .museum-gallery {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.page.library-page .library-regulation-shelf__panel { width: min(100%, 2048px); margin-inline: auto; }
+.page.library-page .library-regulation-shelf__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+.page.quest-page .quest-board {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.page.analytics-page .page-content--unified {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 360px);
+  align-content: start;
+  align-items: start;
+  gap: 24px;
+}
+.page.analytics-page .page-content--unified > .records-aside {
+  padding-left: 24px;
+  border-left: 1px solid rgb(46 103 255 / .2);
+}
+
+.page.growth-page .page-content--unified {
+  background-color: var(--azure-primary);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px), linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px), linear-gradient(145deg, rgb(46 103 255 / .98), rgb(14 20 43 / .98));
+  background-size: 54px 54px, 54px 54px, auto;
+}
+.page.growth-page .badge-wall { width: min(100%, 1800px); margin-inline: auto; }
+.page.growth-page .badge-wall::before { display: none; }
+.page.growth-page .page-content--unified > .records-state,
+.page.growth-page .page-content--unified > .records-state p { color: var(--azure-white); }
+@media (min-width: 1800px) {
+  .page.growth-page .badge-wall ul { max-width: 1560px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Route cards contain full document titles, so let copy set their height. */
+.page.quest-page .route-stop .quest-route-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  padding: 20px;
+  gap: 8px 12px;
+}
+.page.quest-page .route-copy { min-width: 0; overflow-wrap: anywhere; }
+.page.quest-page .route-copy h3 { line-height: 1.45; }
+.page.quest-page .route-action { grid-column: 2; justify-self: end; }
+.page.quest-page .quest-route-card:focus-visible {
+  outline: 2px solid var(--azure-primary);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .page.quest-page .route-stop .quest-route-card { padding: 14px; gap: 8px; }
+}
+
+@media (max-width: 1100px) {
+  .page.explain-page .page-content--unified,
+  .page.analytics-page .page-content--unified { display: block; }
+  .page.explain-page .page-content--unified > .museum-gallery,
+  .page.analytics-page .page-content--unified > .records-aside {
+    margin-top: 24px;
+    padding-top: 24px;
+    padding-left: 0;
+    border-top: 1px solid rgb(46 103 255 / .2);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .page .page-content.page-content--unified {
+    border-radius: 22px;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .page .page-content.page-content--unified {
+    --workspace-padding: 16px;
+    border-radius: 20px;
+  }
+  .page.explain-page .page-content--unified > .museum-gallery,
+  .page.analytics-page .page-content--unified > .records-aside {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .page.quest-page .quest-board { min-height: auto; }
+  .page.quest-page .quest-route::before { left: 16px; transform: none; }
+  .page.quest-page .route-stop { width: calc(100% - 48px); justify-self: end; }
+  .page.quest-page .route-stop-left .route-rail,
+  .page.quest-page .route-stop-right .route-rail { right: auto !important; left: -48px !important; width: 32px; }
+  .page.quest-page .route-rail::before { width: 48px; }
+
+  .page.growth-page .badge-wall ul { max-width: 340px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+  .page.growth-page .badge-wall-medal { width: clamp(76px, 22vw, 98px); }
+  .page.growth-page .badge-wall figcaption small { font-size: 10px; }
+  .page.growth-page .badge-wall figcaption strong { font-size: 12px; }
+  .page.growth-page .badge-wall figcaption span,
+  .page.growth-page .badge-wall figcaption em { font-size: 10px; }
+}
+
+/* The exhibition player takes over the page when fullscreen is requested. */
+:fullscreen .page.explain-page .page-content.page-content--unified {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: var(--azure-secondary);
+  overflow: hidden;
+}
+:fullscreen .page.explain-page .museum-gallery { max-width: none; }
+:fullscreen .page.explain-page .page-content--unified > .museum-gallery {
+  padding: 0;
+  border: 0;
+}

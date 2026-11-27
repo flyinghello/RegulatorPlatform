@@ -1,0 +1,3 @@
+[submodule "openspec-source"]
+	path = openspec-source
+	url = https://github.com/Fission-AI/OpenSpec.git

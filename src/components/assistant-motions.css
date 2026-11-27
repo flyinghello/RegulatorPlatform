@@ -1,0 +1,28 @@
+.agent-page .page-content:has(.motion-picker) { display: block; overflow-y: auto; }
+.motion-picker { max-width: 940px; margin: 0 auto 32px; padding: 24px; border: 1px solid var(--azure-border); border-radius: 12px; background: var(--azure-card); color: var(--azure-secondary); }
+.motion-heading, .motion-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.motion-heading h2 { margin: 0 0 6px; font-size: 24px; }.motion-heading p, .motion-explanation { color: var(--azure-muted); font-size: 13px; }.motion-heading p { margin: 0; }
+.motion-picker button { cursor: pointer; font: inherit; color: inherit; }.motion-heading button, .motion-apply { min-height: 44px; padding: 8px 16px; border: 1px solid var(--azure-border); border-radius: 8px; background: var(--azure-white); }
+.motion-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.motion-option { position: relative; min-width: 0; padding: 12px; border: 1px solid var(--azure-border); border-radius: 8px; background: var(--azure-white); text-align: left; overflow: hidden; }
+.motion-option:hover { background: var(--azure-card); border-color: var(--azure-primary); }.motion-option.selected { border-color: var(--azure-primary); box-shadow: inset 0 0 0 1px var(--azure-primary); background: var(--azure-card); }
+.motion-picker button:focus-visible { outline: 3px solid var(--azure-primary); outline-offset: 3px; }
+.motion-number, .motion-check { font-size: 11px; color: var(--azure-primary); }.motion-check { float: right; }.selected .motion-check { color: var(--azure-secondary); font-weight: 700; }
+.motion-stage { display: grid; place-items: center; height: 128px; }.motion-stage img { width: 112px; height: 112px; object-fit: contain; pointer-events: none; }.motion-option strong, .motion-option small { display: block; }.motion-option strong { font-size: 14px; }.motion-option small { margin-top: 5px; font-size: 12px; color: var(--azure-muted); }
+.motion-footer { font-size: 13px; }.motion-picker .motion-apply { color: var(--azure-white); background: var(--azure-primary); border-color: var(--azure-primary); }.motion-apply:hover { background: var(--azure-primary); }.motion-status { min-height: 18px; margin-bottom: 0; font-size: 13px; color: var(--azure-secondary); }
+.mascot-motion { transform-origin: 50% 80%; animation-duration: 3s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.motion-breathe { animation-name: mascot-breathe; }.motion-float { animation-name: mascot-float; }.motion-hop { animation-name: mascot-hop; }.motion-sway { animation-name: mascot-sway; }.motion-nod { animation-name: mascot-nod; }.motion-walk { animation-name: mascot-walk; }.motion-spin { animation-name: mascot-spin; }.motion-dance { animation-name: mascot-dance; }.motion-celebrate { animation-name: mascot-celebrate; }
+.motions-paused .mascot-motion, .is-dragging .mascot-motion { animation-play-state: paused; }
+@keyframes mascot-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035,1.055); } }
+@keyframes mascot-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes mascot-hop { 0%,65%,100% { transform: none; } 15%,55% { transform: scale(1.08,.9); } 35% { transform: translateY(-22px) scale(.95,1.05); } }
+@keyframes mascot-sway { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes mascot-nod { 0%,40%,80%,100% { transform: none; } 20%,60% { transform: scaleY(.86) rotate(4deg); } }
+@keyframes mascot-walk { 0%,100% { transform: translateX(-16px) rotate(-5deg); } 50% { transform: translateX(16px) rotate(5deg); } }
+@keyframes mascot-spin { 0%,15% { transform: rotate(0); } 85%,100% { transform: rotate(360deg); } }
+.motion-spin { transform-origin: center; }
+@keyframes mascot-dance { 0%,50%,100% { transform: none; } 25% { transform: translateY(-9px) rotate(-13deg) scale(1.04,.96); } 75% { transform: translateY(-9px) rotate(13deg) scale(1.04,.96); } }
+@keyframes mascot-celebrate { 0%,40%,80%,100% { transform: none; } 20% { transform: translateY(-22px) rotate(-10deg); } 60% { transform: translateY(-16px) rotate(10deg); } }
+@media (max-width: 640px) { .motion-picker { padding: 12px; }.motion-grid { gap: 6px; }.motion-option { padding: 8px 5px; }.motion-stage { height: 104px; }.motion-stage img { width: 72px; height: 72px; }.motion-option strong { font-size: 12px; }.motion-option small { font-size: 10px; }.motion-heading h2 { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .mascot-motion { animation: none; } }
+.companion-extra { max-width: 940px; margin: 0 auto 40px; padding: 20px; border-radius: 12px; background: var(--azure-card); }.companion-extra summary { cursor: pointer; }.companion-extra .companion-stage { padding-top: 36px; }.companion-extra .companion-stage h2 { margin: 0 0 16px; font-size: 22px; }

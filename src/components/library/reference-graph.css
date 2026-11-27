@@ -1,0 +1,22 @@
+.reference-graph { min-width: 0; margin-top: 16px; padding: 12px; border: 1px solid var(--line, var(--azure-border)); border-radius: 12px; background: var(--azure-card); color: var(--azure-secondary); }
+.reference-graph__header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.reference-graph__header h4 { margin: 0; font-size: 13px; font-weight: 700; }
+.reference-graph__controls { display: flex; align-items: center; gap: 4px; }
+.reference-graph__controls button { min-width: 34px; min-height: 34px; padding: 4px 7px; border: 1px solid var(--azure-border); border-radius: 6px; color: var(--azure-primary); background: var(--azure-white); font-size: 12px; cursor: pointer; }
+.reference-graph__controls button:hover:not(:disabled) { background: var(--azure-card); }
+.reference-graph__controls button:disabled { opacity: .45; cursor: default; }
+.reference-graph .reference-graph__note { margin: 8px 0; color: var(--azure-muted); font-size: 12px; line-height: 1.65; }
+.reference-graph__viewport { max-height: 370px; max-width: 100%; overflow: auto; overscroll-behavior: contain; border-radius: 6px; }
+.reference-graph__viewport > svg { display: block; max-width: none; margin: auto; }
+.reference-graph__edge { stroke: var(--azure-primary); stroke-width: 2; }
+.reference-graph .reference-graph__node { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 12px; border: 1.5px solid rgb(46 103 255 / .65); border-radius: 9px; background: var(--azure-white); color: var(--azure-secondary); text-align: left; font-family: inherit; cursor: pointer; }
+.reference-graph .reference-graph__node:hover { background: var(--azure-card); border-color: var(--azure-primary); }
+.reference-graph .reference-graph__node--unresolved { border-style: dashed; border-color: rgb(46 103 255 / .65); background: var(--azure-card); color: var(--azure-primary); cursor: default; }
+.reference-graph .reference-graph__node--unresolved:hover { background: var(--azure-card); border-color: rgb(46 103 255 / .65); }
+.reference-graph__node-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; font-weight: 600; }
+.reference-graph__node-action { color: var(--azure-primary); font-size: 11px; }
+.reference-graph button:focus-visible, .reference-graph__viewport:focus-visible { outline: 3px solid var(--azure-primary); outline-offset: -3px; }
+@media (max-width: 640px) {
+  .reference-graph { padding: 10px; }
+  .reference-graph__controls button { min-width: 40px; min-height: 40px; }
+}

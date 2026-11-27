@@ -1,0 +1,47 @@
+.library-book-manager { margin-bottom: 24px; }
+.library-book-manager .admin-toolbar { flex-wrap: wrap; }
+.library-book-manager .admin-toolbar > .admin-primary { margin-left: 0; flex: none; white-space: nowrap; }
+.library-book-manager .admin-toolbar > .library-batch-delete { background: var(--azure-danger); }
+.library-book-manager .admin-toolbar > .library-batch-delete:hover { background: #a92121; }
+.library-toolbar-main { min-width: 0; flex: 1 1 440px; display: flex; align-items: center; gap: 10px; }
+.library-toolbar-main .admin-search { min-width: 0; width: 100%; max-width: 340px; flex: 1 1 200px; }
+.library-book-manager .library-toolbar-main .admin-primary { width: auto; margin-left: 0; flex: none; white-space: nowrap; }
+.library-book-manager .admin-table td[data-label="文件名称"] > span { color: #000; }
+.library-book-manager time.ui-date { padding: 0; border: 0; border-radius: 0; color: inherit; background: transparent; }
+.library-book-manager .admin-status-已发布 { border-color: #4b80ea; color: #1f5ecc; background: transparent; }
+.library-book-manager .admin-status-草稿 { border-color: #d7a72b; color: #8c6200; background: transparent; }
+.library-book-manager td:nth-child(2) { min-width: 180px; max-width: 440px; overflow-wrap: anywhere; }
+.library-selection-cell { width: 48px; min-width: 48px; }
+.library-selection-cell label { min-width: 32px; min-height: 32px; display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+.library-selection-cell input { width: 18px; height: 18px; accent-color: var(--azure-primary); cursor: pointer; }
+.library-selection-cell input:focus-visible { outline: 2px solid var(--azure-primary); outline-offset: 3px; }
+.library-selection-cell input:disabled { cursor: not-allowed; }
+.library-book-manager .admin-table thead .library-selection-cell { padding-inline: 14px 0; }
+.library-selection-summary { padding: 4px 16px 16px; display: flex; align-items: center; }
+.library-selection-summary .admin-table-selection-summary { margin: 0; }
+.library-mobile-select-all { display: none; }
+.library-manager-error, .library-manager-notice { margin: 16px; padding: 12px; border-radius: 6px; overflow-wrap: anywhere; font-size: 14px; }
+.library-manager-error { color: var(--azure-danger); background: rgb(198 40 40 / .09); }
+.library-manager-error button { margin-left: 12px; padding: 5px 10px; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; cursor: pointer; }
+.library-manager-notice { color: var(--azure-secondary); background: var(--azure-card); }
+.library-upload-summary { color: var(--admin-muted); font-size: 13px; line-height: 1.6; }
+.library-book-manager button:disabled { opacity: .55; cursor: not-allowed; }
+.library-book-manager button:focus-visible { outline: 3px solid var(--azure-primary); outline-offset: 3px; }
+@media (max-width: 640px) { .library-toolbar-main { width: 100%; flex: 0 0 auto; } }
+@media (max-width: 620px) {
+  .library-selection-cell label { min-width: 44px; min-height: 44px; }
+  .library-selection-summary { padding: 0 12px 16px; align-items: flex-start; flex-direction: column; gap: 6px; }
+  .library-selection-summary .admin-table-selection-summary { margin: 0; }
+  .library-mobile-select-all { min-height: 40px; padding: 0 8px; border: 0; display: inline-flex; align-items: center; color: var(--azure-primary); background: transparent; cursor: pointer; font: inherit; font-size: 13px; }
+}
+
+.library-manager-summary-status { color: var(--azure-secondary); font-size: var(--text-body); line-height: var(--leading-body); }
+.library-book-manager .library-manager-summary-status--ready { border-color: currentColor; color: #176d3f; background: transparent; }
+.library-book-manager .library-manager-summary-status--failed { border-color: currentColor; color: var(--azure-danger); background: transparent; }
+
+.library-summary-batch { margin: 16px; padding: 12px; border: 1px solid var(--azure-border); border-radius: 6px; font-size: 13px; }
+.library-summary-batch > div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.library-summary-batch button { padding: 5px 10px; border: 1px solid currentColor; border-radius: 4px; color: var(--azure-primary); background: transparent; cursor: pointer; }
+.library-summary-batch ol { max-height: 220px; overflow: auto; padding-left: 24px; }
+.library-summary-batch li { padding: 6px 0; overflow-wrap: anywhere; }
+.library-summary-batch li > span + span { margin-left: 12px; color: var(--azure-secondary); }

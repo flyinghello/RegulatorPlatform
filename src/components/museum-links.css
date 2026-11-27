@@ -1,0 +1,2 @@
+a.museum-hall-button { border-radius: var(--azure-radius-pill); text-decoration: none; }
+.museum-hall-button[aria-current="page"] { border-color: rgb(46 103 255 / .65); background: var(--azure-card); }

@@ -1,0 +1,27 @@
+.git
+.docker
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules
+dist
+.venv
+.pytest_cache
+__pycache__
+*.py[cod]
+*.db
+data
+server/uploads
+.codex-tmp
+.playwright-cli
+*.log
+# Source and local artifacts that are unrelated to the deployed web service.
+llm_wiki
+openspec-source
+agent
+design
+docs
+output
+webmeji
+tests

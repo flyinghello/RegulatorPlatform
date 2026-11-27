@@ -1,0 +1,195 @@
+.library-book-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--azure-secondary);
+  background: var(--azure-card);
+}
+
+.library-book-page__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 78px;
+  padding: 12px clamp(18px, 2vw, 32px);
+  border-bottom: 1px solid var(--azure-border);
+  background: var(--azure-white);
+  box-sizing: border-box;
+}
+
+.library-book-page__back,
+.library-book-page__download {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--azure-primary);
+  text-decoration: none;
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+}
+
+.library-book-page__download { margin-left: auto; }
+.library-book-page__back:hover,
+.library-book-page__download:hover { text-decoration: underline; }
+.library-book-page__back:focus-visible,
+.library-book-page__download:focus-visible,
+.library-book-page button:focus-visible { outline: 3px solid var(--azure-primary); outline-offset: 3px; }
+.library-book-page__title { min-width: 0; }
+.library-book-page__title h1 { margin: 0; overflow: hidden; color: var(--azure-secondary); font-size: var(--text-page-title); line-height: var(--leading-page-title); text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-heading); }
+.library-book-page__header-actions { display: flex; align-items: center; gap: 16px; margin-left: auto; white-space: nowrap; }
+.library-book-page__header-actions button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-primary); background: var(--azure-white); font: inherit; font-size: var(--text-body); cursor: pointer; }
+.library-book-page__header-actions button:hover { background: var(--azure-tint); }
+.library-book-page__header-actions .library-book-page__download { margin-left: 0; }
+
+.library-book-page__layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 560px);
+}
+.library-book-page__layout.is-summary-closed { grid-template-columns: minmax(0, 1fr); }
+
+.library-book-page__document { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.library-book-page__text { flex: 1; min-height: 0; overflow: auto; padding: 32px clamp(18px, 4vw, 64px); background: var(--azure-white); }
+.library-book-page__text pre { max-width: 80ch; margin: 0 auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: var(--text-reading); line-height: var(--leading-reading); }
+.library-book-page__message { margin: auto; padding: 24px; color: var(--azure-muted); text-align: center; }
+.library-book-page__message button,
+.library-book-page__summary-error button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-primary); background: var(--azure-white); font: inherit; font-size: var(--text-body); cursor: pointer; line-height: var(--leading-body); }
+.library-book-page__summary-error button { border-color: rgb(198 40 40 / .5); color: var(--azure-danger); }
+
+.library-book-page__summary { position: relative; min-width: 0; overflow: auto; padding: 24px clamp(20px, 2vw, 32px); border-left: 1px solid var(--azure-border); background: var(--azure-card); box-sizing: border-box; }
+.library-book-page__summary.is-chat-open { display: flex; flex-direction: column; overflow: hidden; }
+.library-book-page__resize-handle { position: absolute; z-index: 2; top: 50%; left: 0; display: grid; width: 19px; height: 76px; place-items: center; transform: translateY(-50%); border: 1px solid var(--azure-border); border-left: 0; border-radius: 0 12px 12px 0; color: var(--azure-muted); background: var(--azure-white); cursor: col-resize; touch-action: none; }
+.library-book-page__resize-handle:hover { color: var(--azure-primary); background: var(--azure-tint); }
+.library-book-page__assistant { display: flex; align-items: center; gap: 8px; }
+.library-book-page__assistant img { width: 76px; height: 76px; object-fit: contain; }
+.library-book-page__assistant span { display: inline-flex; align-items: center; gap: 5px; color: var(--azure-primary); font-size: var(--text-body); font-weight: var(--weight-medium); line-height: var(--leading-body); }
+.library-book-page__assistant button { display: grid; width: 32px; height: 32px; margin-left: auto; place-items: center; border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-secondary); background: var(--azure-white); cursor: pointer; }
+.library-book-page__summary h2 { margin: 10px 0 18px; color: var(--azure-secondary); font-size: var(--text-section-title); line-height: var(--leading-section-title); font-weight: var(--weight-medium); }
+.library-book-page__summary-status,
+.library-book-page__scope,
+.library-book-page__summary-note { color: var(--azure-muted); font-size: var(--text-caption); line-height: var(--leading-body); font-weight: var(--weight-regular); }
+.library-book-page__scope { margin: 0 0 16px; padding: 9px 11px; border-radius: 8px; background: var(--azure-card); }
+.library-book-page__summary .library-markdown { font-size: var(--text-body); line-height: var(--leading-body); }
+.library-book-page__summary-error { padding: 12px; border-radius: 9px; color: var(--azure-danger); background: rgb(198 40 40 / .09); font-size: var(--text-body); line-height: var(--leading-body); }
+.library-book-page__summary-note { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--azure-border); }
+.library-book-page__chat-toggle { width: 100%; min-height: 40px; margin-bottom: 14px; border: 1px solid var(--azure-primary); border-radius: 8px; color: var(--azure-white); background: var(--azure-primary); font: inherit; font-size: var(--text-body); cursor: pointer; }
+.library-book-page__summary-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.library-book-page__summary-tools button,
+.library-book-page__summary-form button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 11px; border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-primary); background: var(--azure-white); font: inherit; font-size: var(--text-body); line-height: var(--leading-body); cursor: pointer; }
+.library-book-page__summary-tools button:hover,
+.library-book-page__summary-form button:hover { background: var(--azure-tint); }
+.library-book-page__summary-tools button:disabled,
+.library-book-page__summary-form button:disabled { opacity: .5; cursor: default; }
+.library-book-page__summary-form { display: grid; gap: 8px; margin-bottom: 16px; padding: 12px; border: 1px solid var(--azure-border); border-radius: 10px; background: var(--azure-white); }
+.library-book-page__summary-form label { font-size: var(--text-body); font-weight: var(--weight-medium); line-height: var(--leading-body); }
+.library-book-page__summary-form p { margin: 0; color: var(--azure-muted); font-size: var(--text-caption); line-height: var(--leading-body); }
+.library-book-page__summary-form > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.library-book-page__summary-form button[type="submit"] { border-color: var(--azure-primary); color: var(--azure-white); background: var(--azure-primary); }
+.library-book-page__summary-form button[type="submit"]:hover { filter: brightness(.96); }
+.library-book-page__summary-action-error { margin: 0 0 12px; color: var(--azure-danger); font-size: var(--text-body); line-height: var(--leading-body); }
+.library-book-chat { display: flex; flex: 1; flex-direction: column; min-height: 0; font-size: var(--text-body); line-height: var(--leading-body); }
+.library-book-chat__conversation { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-right: 4px; }
+.library-book-chat__suggestions { display: grid; gap: 7px; margin-bottom: 14px; }
+.library-book-chat__suggestions p { margin: 0; color: var(--azure-muted); }
+.library-book-chat__suggestions button, .library-book-chat__picker button, .library-book-chat__actions button, .library-book-chat__feedback button { min-height: 34px; padding: 6px 10px; border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-primary); background: var(--azure-white); font: inherit; font-size: var(--text-body); line-height: var(--leading-body); text-align: left; cursor: pointer; }
+.library-book-chat__suggestions button:hover, .library-book-chat__picker button:hover, .library-book-chat__actions button:hover, .library-book-chat__feedback button:hover { background: var(--azure-tint); }
+.library-book-chat button:disabled { opacity: .5; cursor: default; }
+.library-book-chat__messages { display: grid; gap: 14px; margin: 12px 0; }
+.library-book-chat__message { display: flex; min-width: 0; overflow-wrap: anywhere; }
+.library-book-chat__message.is-user { justify-content: flex-end; }
+.library-book-chat__message.is-assistant { justify-content: flex-start; }
+.library-book-chat__bubble { box-sizing: border-box; max-width: min(94%, 68ch); min-width: 0; padding: 11px 14px; border: 1px solid var(--azure-border); border-radius: 16px 16px 16px 4px; background: var(--azure-white); }
+.library-book-chat__message.is-user .library-book-chat__bubble { border-color: var(--azure-primary); border-radius: 16px 16px 4px 16px; color: var(--azure-white); background: var(--azure-primary); }
+.library-book-chat__message strong { color: var(--azure-secondary); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.library-book-chat__message.is-user strong { color: var(--azure-white); }
+.library-book-chat__message p { margin: 6px 0 0; font-size: var(--text-body); line-height: var(--leading-body); white-space: pre-wrap; }
+.library-book-chat__message .library-markdown { margin-top: 6px; }
+.library-book-chat__streaming::after { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -.16em; background: var(--azure-primary); content: ''; animation: library-chat-cursor 1s steps(1) infinite; }
+.library-book-chat__thinking { display: flex; align-items: center; gap: 10px; padding: 9px 0 3px; }
+.library-book-chat__thinking > span:last-child { display: grid; gap: 2px; }
+.library-book-chat__thinking b { color: var(--azure-primary); font-size: var(--text-body); font-weight: var(--weight-medium); }
+.library-book-chat__thinking small { color: var(--azure-muted); font-size: var(--text-caption); }
+.library-book-chat__thinking-dots { display: flex; align-items: center; gap: 3px; }
+.library-book-chat__thinking-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--azure-primary); animation: library-chat-thinking 1.2s ease-in-out infinite; }
+.library-book-chat__thinking-dots i:nth-child(2) { animation-delay: .2s; }
+.library-book-chat__thinking-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes library-chat-thinking { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+@keyframes library-chat-cursor { 50% { opacity: 0; } }
+.library-book-chat__feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--azure-border); color: var(--azure-muted); font-size: var(--text-caption); }
+.library-book-chat__feedback button { min-height: 30px; padding: 3px 8px; }
+.library-book-chat__selected { display: flex; flex: none; flex-wrap: wrap; max-height: 84px; gap: 6px; overflow: auto; }
+.library-book-chat__selected > span { display: inline-flex; align-items: center; max-width: 100%; gap: 4px; padding: 4px 7px; border-radius: 7px; color: var(--azure-primary); background: var(--azure-tint); overflow-wrap: anywhere; }
+.library-book-chat__selected button { flex: none; border: 0; color: inherit; background: transparent; font: inherit; font-size: var(--text-body); cursor: pointer; }
+.library-book-chat__picker { display: grid; flex: none; max-height: 240px; gap: 8px; margin: 10px 0; padding: 10px; border: 1px solid var(--azure-border); border-radius: 10px; background: var(--azure-white); }
+.library-book-chat__picker label, .library-book-chat form label { display: grid; gap: 5px; color: var(--azure-secondary); font-weight: var(--weight-medium); }
+.library-book-chat__picker input, .library-book-chat textarea, .library-book-page__summary-form textarea { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--azure-border); border-radius: 8px; color: var(--azure-secondary); background: var(--azure-white); font: inherit; font-size: var(--text-body); line-height: var(--leading-body); box-sizing: border-box; }
+.library-book-chat__picker > div { display: grid; max-height: 180px; gap: 4px; overflow: auto; }
+.library-book-chat__picker > div button { overflow-wrap: anywhere; }
+.library-book-chat form { display: grid; flex: none; gap: 8px; margin-top: 10px; }
+.library-book-chat textarea, .library-book-page__summary-form textarea { resize: vertical; }
+.library-book-chat__actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.library-book-chat__actions button[type="submit"] { color: var(--azure-white); background: var(--azure-primary); }
+.library-book-chat__error { flex: none; color: var(--azure-danger); }
+
+@media (max-width: 900px) {
+  .library-book-page { overflow: auto; }
+  .library-book-page__layout { flex: none; display: flex; flex-direction: column; }
+  .library-book-page__document { height: 68dvh; flex: none; }
+  .library-book-page__summary { overflow: visible; border-top: 1px solid var(--azure-border); border-left: 0; }
+  .library-book-page__summary.is-chat-open { min-height: 72dvh; overflow: visible; }
+  .library-book-page__resize-handle { display: none; }
+  .library-book-chat__conversation { min-height: 220px; }
+}
+
+.library-book-page__mobile-resize-handle { display: none; }
+
+/* Tablet and phone use the same floating reader + AI workspace. Keeping this
+   breakpoint aligned with the stacked reader layout prevents a viewport-width
+   transition from leaving a blank panel below the document. */
+@media (max-width: 900px) {
+  .library-book-page__header { flex-wrap: wrap; gap: 8px 12px; padding: 12px 16px; }
+  /* The document title is available to assistive technology and the page title,
+     but does not consume the limited mobile reading area. */
+  .library-book-page__title { display: none; }
+  .library-book-page__header-actions { min-width: 0; flex-wrap: wrap; gap: 6px; white-space: normal; }
+  .library-book-page__header-actions button,
+  .library-book-page__download { min-height: 36px; padding: 6px 8px; font-size: var(--text-caption); }
+  .library-book-page__header-actions svg { flex: none; }
+  .library-book-page__layout { min-height: 0; flex: 1; }
+  .library-book-page__document { height: auto; min-height: 0; flex: 1; }
+  /* Keep the source document visible while the AI workspace floats over the
+     lower half of the screen. The top controls choose summary or Q&A without
+     discarding the state of either view. */
+  .library-book-page__summary {
+    position: fixed;
+    z-index: 1700;
+    inset: auto 0 0;
+    height: var(--library-mobile-ai-height, 50dvh);
+    min-height: 0;
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+    overflow: auto;
+    border: 1px solid var(--azure-border);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--azure-card);
+    box-shadow: 0 -12px 28px rgb(14 20 43 / .16);
+    overscroll-behavior: contain;
+  }
+  .library-book-page__summary.is-chat-open { height: var(--library-mobile-ai-height, 50dvh); min-height: 0; overflow: hidden; }
+  .library-book-page__mobile-resize-handle { position: absolute; z-index: 3; top: 0; left: 50%; display: grid; width: 86px; height: 24px; place-items: center; transform: translateX(-50%); border: 0; color: var(--azure-muted); background: transparent; cursor: ns-resize; touch-action: none; }
+  .library-book-page__mobile-resize-handle:hover { color: var(--azure-primary); }
+  .library-book-page__assistant { position: sticky; z-index: 1; top: -14px; margin: -14px -16px 0; padding: 10px 16px; border-bottom: 1px solid var(--azure-border); background: var(--azure-card); }
+  .library-book-page__assistant img { width: 52px; height: 52px; }
+  .library-book-page__summary h2 { margin-top: 18px; }
+  .library-book-chat__picker input, .library-book-chat textarea, .library-book-page__summary-form textarea { font-size: var(--text-reading); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-book-chat__thinking-dots i, .library-book-chat__streaming::after { animation: none; }
+}

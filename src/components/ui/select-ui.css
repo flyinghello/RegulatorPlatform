@@ -1,0 +1,54 @@
+.ui-select.semi-select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid var(--azure-border);
+  border-radius: var(--azure-radius-control);
+  color: var(--azure-secondary);
+  background: var(--azure-white);
+  font-family: inherit;
+  font-size: 14px;
+}
+.ui-select.semi-select:is(:hover, :focus, :active, .semi-select-open, .semi-select-focus) {
+  border-color: var(--azure-border);
+  background: var(--azure-white);
+}
+.ui-select.semi-select:focus-visible { outline: 2px solid var(--azure-muted); outline-offset: 2px; }
+.ui-select .semi-select-selection { min-width: 0; font: inherit; color: inherit; }
+.ui-select .semi-select-selection-text { white-space: nowrap; }
+.ui-select .semi-select-arrow { color: var(--azure-muted); }
+.ui-select.semi-select-disabled { opacity: .6; cursor: not-allowed; }
+
+.ui-select-dropdown.semi-select-option-list-wrapper {
+  padding: 6px;
+  border: 1px solid var(--azure-border);
+  border-radius: 12px;
+  background: var(--azure-white);
+  box-shadow: 0 10px 24px rgb(14 20 43 / .08);
+}
+.ui-select-dropdown .semi-select-option {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: var(--azure-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.ui-select-dropdown .semi-select-option:hover,
+.ui-select-dropdown .semi-select-option-focused,
+.ui-select-dropdown .semi-select-option-selected { background: var(--azure-card); }
+.ui-select-dropdown .semi-select-option-selected .semi-select-option-icon { color: var(--azure-secondary); }
+.ui-select-dropdown .semi-select-option-text { white-space: normal; overflow-wrap: anywhere; }
+
+.ui-select--player.semi-select,
+.ui-select--player.semi-select:is(:hover, :focus, :active, .semi-select-open, .semi-select-focus) {
+  width: 86px;
+  height: 34px;
+  border-color: rgb(231 228 228 / .55);
+  color: var(--azure-white);
+  background: var(--azure-secondary);
+}
+.ui-select--player .semi-select-arrow { color: var(--azure-white); }
+.ui-select--player.semi-select { font-size: 12px; }
