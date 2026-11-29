@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Bot, GripHorizontal, Send, Trash2, X } from 'lucide-react'
+import { Bot, GripHorizontal, Mic, Send, Square, Trash2, X } from 'lucide-react'
 
 import { LibraryMarkdown } from './library/LibraryMarkdown'
 
@@ -8,10 +8,39 @@ type Message = { role: 'user' | 'assistant'; content: string }
 type ChatResult = { content?: string; detail?: string }
 type PanelBounds = { left: number; top: number; width: number; height: number }
 type ViewportBounds = { left: number; top: number; width: number; height: number }
-
 const MIN_WIDTH = 300
 const MIN_HEIGHT = 360
 const VIEWPORT_GAP = 12
+const SPEECH_SAMPLE_RATE = 16000
+
+async function toWav16k(blob: Blob): Promise<Blob> {
+  const decodedBy = new AudioContext()
+  try {
+    const decoded = await decodedBy.decodeAudioData(await blob.arrayBuffer())
+    const frameCount = Math.max(1, Math.ceil(decoded.duration * SPEECH_SAMPLE_RATE))
+    const offline = new OfflineAudioContext(1, frameCount, SPEECH_SAMPLE_RATE)
+    const source = offline.createBufferSource()
+    source.buffer = decoded
+    source.connect(offline.destination)
+    source.start()
+    const rendered = await offline.startRendering()
+    const samples = rendered.getChannelData(0)
+    const wav = new ArrayBuffer(44 + samples.length * 2)
+    const view = new DataView(wav)
+    const write = (offset: number, value: string) => Array.from(value).forEach((char, index) => view.setUint8(offset + index, char.charCodeAt(0)))
+    write(0, 'RIFF'); view.setUint32(4, 36 + samples.length * 2, true); write(8, 'WAVE')
+    write(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true)
+    view.setUint32(24, SPEECH_SAMPLE_RATE, true); view.setUint32(28, SPEECH_SAMPLE_RATE * 2, true)
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true); write(36, 'data'); view.setUint32(40, samples.length * 2, true)
+    for (let index = 0; index < samples.length; index++) {
+      const sample = Math.max(-1, Math.min(1, samples[index]))
+      view.setInt16(44 + index * 2, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true)
+    }
+    return new Blob([wav], { type: 'audio/wav' })
+  } finally {
+    await decodedBy.close()
+  }
+}
 
 function getViewportBounds(): ViewportBounds {
   const viewport = window.visualViewport
@@ -41,10 +70,17 @@ export default function MascotChat({ page, onClose, returnFocus }: { page: 'home
   const [historyLoading, setHistoryLoading] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [recording, setRecording] = useState(false)
+  const [transcribing, setTranscribing] = useState(false)
   const controller = useRef<AbortController | null>(null)
   const composer = useRef<HTMLTextAreaElement>(null)
   const dialog = useRef<HTMLElement>(null)
   const interaction = useRef<{ mode: 'drag' | 'resize'; startX: number; startY: number; bounds: PanelBounds } | null>(null)
+  const recorder = useRef<MediaRecorder | null>(null)
+  const mediaStream = useRef<MediaStream | null>(null)
+  const audioChunks = useRef<Blob[]>([])
+  const shouldTranscribe = useRef(false)
+  const recordingTimer = useRef<number | null>(null)
   const [panelBounds, setPanelBounds] = useState<PanelBounds | null>(null)
   const [, setViewportRevision] = useState(0)
 
@@ -69,7 +105,7 @@ export default function MascotChat({ page, onClose, returnFocus }: { page: 'home
       onClose()
     }
     document.addEventListener('keydown', onKeyDown)
-    return () => { window.cancelAnimationFrame(frame); document.removeEventListener('keydown', onKeyDown); controller.current?.abort(); returnFocus() }
+    return () => { window.cancelAnimationFrame(frame); document.removeEventListener('keydown', onKeyDown); controller.current?.abort(); shouldTranscribe.current = false; if (recordingTimer.current) window.clearTimeout(recordingTimer.current); if (recorder.current?.state === 'recording') recorder.current.stop(); mediaStream.current?.getTracks().forEach(track => track.stop()); returnFocus() }
   }, [onClose, returnFocus])
 
   useEffect(() => {
@@ -160,6 +196,7 @@ export default function MascotChat({ page, onClose, returnFocus }: { page: 'home
   async function send() {
     const content = question.trim()
     if (!content || busy || historyLoading) return
+    if (recorder.current?.state === 'recording') stopVoiceRecording()
     const next = [...messages, { role: 'user' as const, content }]
     const request = new AbortController()
     controller.current = request
@@ -185,6 +222,66 @@ export default function MascotChat({ page, onClose, returnFocus }: { page: 'home
     }
   }
 
+  function stopVoiceRecording() {
+    const activeRecorder = recorder.current
+    if (!activeRecorder || activeRecorder.state !== 'recording') return
+    shouldTranscribe.current = true
+    if (recordingTimer.current) window.clearTimeout(recordingTimer.current)
+    activeRecorder.stop()
+    setRecording(false)
+  }
+
+  async function transcribeSpeech(blob: Blob) {
+    setTranscribing(true)
+    setError('')
+    try {
+      const wav = await toWav16k(blob)
+      if (wav.size > 4 * 1024 * 1024) throw new Error('语音片段过长，请缩短后重试。')
+      const response = await fetch('/api/v1/assistant/speech', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'audio/wav' }, body: wav })
+      const data = await response.json().catch(() => null) as { text?: string; detail?: string } | null
+      if (!response.ok) throw new Error(data?.detail || '语音识别失败，请稍后重试。')
+      if (!data?.text?.trim()) throw new Error('没有识别到语音内容，请再说一次。')
+      setQuestion(previous => [previous.trim(), data.text!.trim()].filter(Boolean).join(' '))
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : '语音识别失败，请检查网络和麦克风后重试。')
+    } finally {
+      setTranscribing(false)
+      focusComposer()
+    }
+  }
+
+  async function startVoiceRecording() {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setError('当前浏览器无法录音，请使用新版 Chrome 或 Edge。')
+      return
+    }
+    setError('')
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } })
+      mediaStream.current = stream
+      audioChunks.current = []
+      shouldTranscribe.current = false
+      const instance = new MediaRecorder(stream)
+      recorder.current = instance
+      instance.ondataavailable = event => { if (event.data.size) audioChunks.current.push(event.data) }
+      instance.onstop = () => {
+        stream.getTracks().forEach(track => track.stop())
+        mediaStream.current = null
+        recorder.current = null
+        if (shouldTranscribe.current) void transcribeSpeech(new Blob(audioChunks.current, { type: instance.mimeType || 'audio/webm' }))
+      }
+      instance.start()
+      setRecording(true)
+      recordingTimer.current = window.setTimeout(() => stopVoiceRecording(), 60_000)
+    } catch (failure) {
+      mediaStream.current?.getTracks().forEach(track => track.stop())
+      mediaStream.current = null
+      setError(failure instanceof DOMException && failure.name === 'NotAllowedError'
+        ? '麦克风权限未开启，请在浏览器地址栏允许使用麦克风。'
+        : '无法启动麦克风，请检查设备后重试。')
+    }
+  }
+
   const visibleBounds = panelBounds ? constrainPanel(panelBounds) : null
 
   return createPortal(<section ref={dialog} className="mascot-chat" role="dialog" aria-labelledby="mascot-chat-title" style={visibleBounds ? { left: visibleBounds.left, top: visibleBounds.top, width: visibleBounds.width, height: visibleBounds.height, right: 'auto', bottom: 'auto' } : undefined}>
@@ -201,7 +298,7 @@ export default function MascotChat({ page, onClose, returnFocus }: { page: 'home
       {busy && <p className="mascot-chat__message is-assistant" role="status">正在整理平台信息…</p>}
       {error && <p className="mascot-chat__error" role="alert">{error}</p>}
     </div>
-    <form onSubmit={(event) => { event.preventDefault(); void send() }}><label className="assistant-controls" htmlFor="mascot-question">向学习助手提问</label><textarea id="mascot-question" ref={composer} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="可咨询平台使用、临床研究或 GCP 基础问题…" rows={2} maxLength={600} disabled={busy || historyLoading} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send() } }} /><div><small>平台使用与临床研究学习助手</small><button type="submit" disabled={busy || historyLoading || !question.trim()} aria-label="发送问题"><Send size={17} />发送</button></div></form>
+    <form onSubmit={(event) => { event.preventDefault(); void send() }}><label className="assistant-controls" htmlFor="mascot-question">向学习助手提问</label><textarea id="mascot-question" ref={composer} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={transcribing ? '正在调用火山引擎识别…' : recording ? '正在录音，最长 60 秒；说完后再点一次语音输入…' : '可咨询平台使用、临床研究或 GCP 基础问题…'} rows={2} maxLength={600} disabled={busy || historyLoading || recording || transcribing} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send() } }} /><div><small>平台使用与临床研究学习助手</small><div className="mascot-chat__composer-actions"><button type="button" className={recording ? 'is-listening' : 'is-mode-toggle'} onClick={() => { if (recording) stopVoiceRecording(); else void startVoiceRecording() }} disabled={busy || historyLoading || transcribing} aria-pressed={recording} aria-label={recording ? '停止录音并识别' : '火山引擎语音输入'} title={recording ? '停止录音并识别' : '火山引擎语音输入'}>{recording ? <Square size={15} /> : <Mic size={17} />}{transcribing ? '识别中…' : recording ? '停止并识别' : '语音输入'}</button><button type="submit" disabled={busy || historyLoading || recording || transcribing || !question.trim()} aria-label="发送问题"><Send size={17} />发送</button></div></div></form>
     <p className="mascot-chat__disclaimer">单次回答最多 400 字 · AI 回答仅供平台使用参考</p>
     <button type="button" className="mascot-chat__resize-handle" aria-label="调整聊天窗口大小" title="拖动以调整大小" onPointerDown={(event) => beginInteraction(event, 'resize')} onPointerMove={updateInteraction} onPointerUp={endInteraction} onPointerCancel={endInteraction} onKeyDown={resizeWithKeyboard} />
   </section>, document.body)

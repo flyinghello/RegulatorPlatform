@@ -6,6 +6,7 @@ never sent to browsers or persisted by this service.
 from __future__ import annotations
 
 import asyncio
+import base64
 from dataclasses import dataclass
 import hashlib
 import hmac
@@ -89,6 +90,9 @@ FEISHU_TOKEN_URL = "https://open.feishu.cn/open-apis/authen/v2/oauth/token"
 FEISHU_USER_INFO_URL = "https://open.feishu.cn/open-apis/authen/v1/user_info"
 FEISHU_TENANT_TOKEN_URL = "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal"
 FEISHU_MESSAGE_URL = "https://open.feishu.cn/open-apis/im/v1/messages"
+VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://openspeech.bytedance.com").rstrip("/")
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "").strip()
+VOLCENGINE_ASR_RESOURCE_ID = os.getenv("VOLCENGINE_ASR_RESOURCE_ID", "volc.bigasr.auc_turbo").strip()
 FEISHU_REMINDER_LEAD_SECONDS = int(os.getenv("FEISHU_REMINDER_LEAD_SECONDS", "600"))
 FEISHU_REMINDER_LEASE_SECONDS = 120
 FEISHU_REMINDER_MAX_ATTEMPTS = 3
@@ -3317,6 +3321,48 @@ def assistant_history(response: Response, user: sqlite3.Row = Depends(current_us
     with database() as db:
         history = assistant_history_for(db, user["id"])
     return {"messages": history}
+
+
+@app.post("/api/v1/assistant/speech")
+async def assistant_speech(request: Request, user: sqlite3.Row = Depends(current_user)) -> dict[str, str]:
+    """Transcribe a short browser recording through Volcengine ASR without exposing its key."""
+    if not VOLCENGINE_API_KEY:
+        raise HTTPException(status_code=503, detail="火山引擎语音识别尚未配置，请在服务端设置 VOLCENGINE_API_KEY。")
+    try:
+        content_length = int(request.headers.get("content-length", "0"))
+    except ValueError:
+        content_length = 0
+    if content_length > 4 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="语音片段过长，请缩短后重试。")
+    if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "audio/wav":
+        raise HTTPException(status_code=415, detail="语音片段格式无效。")
+    audio_bytes = await request.body()
+    if not 44 < len(audio_bytes) <= 4 * 1024 * 1024 or audio_bytes[:4] != b"RIFF" or audio_bytes[8:12] != b"WAVE":
+        raise HTTPException(status_code=400, detail="没有录到有效语音，请检查麦克风后重试。")
+    payload = {
+        "audio": {"data": base64.b64encode(audio_bytes).decode("ascii"), "format": "wav", "codec": "raw", "rate": 16000, "bits": 16, "channel": 1, "language": "zh-CN"},
+        "request": {"model_name": "bigmodel", "enable_itn": True, "enable_punc": True, "enable_ddc": True},
+    }
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(45, connect=10), follow_redirects=False) as client:
+            response = await client.post(
+                f"{VOLCENGINE_BASE_URL}/api/v3/auc/bigmodel/recognize/flash",
+                headers={"X-Api-Key": VOLCENGINE_API_KEY, "X-Api-Resource-Id": VOLCENGINE_ASR_RESOURCE_ID,
+                         "X-Api-Request-Id": str(uuid.uuid4()), "X-Api-Sequence": "-1"},
+                json=payload,
+            )
+        result_data = response.json()
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=502, detail="火山引擎语音识别暂时不可用，请稍后重试。") from None
+    provider_body = result_data.get("body", result_data) if isinstance(result_data, dict) else {}
+    provider_headers = result_data.get("headers", {}) if isinstance(result_data, dict) else {}
+    provider_code = response.headers.get("X-Api-Status-Code") or provider_headers.get("X-Api-Status-Code")
+    if not response.is_success or (provider_code and provider_code != "20000000"):
+        raise HTTPException(status_code=502, detail="火山引擎语音识别失败，请确认 API Key 和 ASR 资源权限。")
+    text = provider_body.get("result", {}).get("text", "") if isinstance(provider_body, dict) else ""
+    if not isinstance(text, str) or not text.strip():
+        raise HTTPException(status_code=422, detail="没有识别到语音内容，请再说一次。")
+    return {"text": text.strip()}
 
 
 @app.delete("/api/v1/assistant/history", status_code=status.HTTP_204_NO_CONTENT)
